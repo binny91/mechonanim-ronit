@@ -1170,7 +1170,11 @@ function clessonAfter(){
     if (!V.silent) cSpeak(s.a);
     V.silent = false;
     [s.a, (l.steps[V.i + 1] || {}).a].forEach(x => { if (x) auUrl('chess/' + x).catch(() => {}); });
-  } else if (V.name === 'cplay'){ if (!V.silent && !(V.g && V.g.over)) cSpeak(TGEN['play_' + TPLAY[CP().lvl].id].a); V.silent = false; }
+  } else if (V.name === 'cplay'){
+    // level greeting: only once per game object (entering Play / New game / switching level), never on re-renders after moves
+    const G = V.g;
+    if (!V.silent && G && !G.introSaid && !G.over && !G.hist.length){ G.introSaid = true; cSpeak(TGEN['play_' + TPLAY[S.chess.play.lvl || 0].id].a); }
+    V.silent = false; }
 }
 // ---------- play mode
 function cplayState(){ if (!V.g){ const c = cNew(); try { (S.chess.play.moves || []).forEach(m => c.move(m)); } catch(e) {}
@@ -1212,7 +1216,7 @@ function cplay(){
   const captured = {w: [], b: []};
   G.hist.forEach(h => { if (h.captured) captured[h.color].push(h.captured); });
   const capHTML = col => captured[col].map(p => `<i>${CHESS_PIECES[(col === 'w' ? 'b' : 'w') + p]}</i>`).join('');
-  const bubble = G.msg || (G.over ? CG[G.over + 'T'][0] : TGEN['play_' + LV.id].t);
+  const bubble = G.msg || (G.over ? CG[G.over + 'T'][0] : (G.hist.length ? CG.yourTurnT[0] : TGEN['play_' + LV.id].t));
   return `<div class="wrap chessui cplay" dir="ltr" lang="en"><div class="top"><button class="btn sm" data-a="cplevels">← Levels</button><div class="part">♚ ${LV.emoji} ${LV.name}</div></div>
    <div class="clayout cplaylayout"><div class="ctalk"><div class="lstage cstage"><div class="owlbox">${OWL}</div><div class="bubble cbubble"><div class="btext">${esc(bubble)}</div><button class="sayb" id="csay" data-a="csayplay" aria-label="Listen again">🔊</button></div></div>
     <div class="csidecol"><div class="card cstatus"><div class="big" id="cstatus">${status}</div>
@@ -1328,7 +1332,7 @@ document.addEventListener('click', e => {
       // undo back to the previous position where it was Roni's turn
       let u = G.c.undo();            // remove the last move
       if (u && u.color === 'b') G.c.undo();  // if it was the computer's, also remove Roni's move
-      cplaySyncHist(G);
+      cplaySyncHist(G); G.introSaid = true;
       G.over = null; G.counted = false; G.sel = null; G.msg = null; G.last = null; G.promo = null; cplaySave(); V.silent = true; return render(); }
     if (a === 'csayplay'){ auUnlock(); const G = V.g; return cSpeak(G.over ? CG[G.over][0] : TGEN['play_' + TPLAY[S.chess.play.lvl].id].a); }
     return;
