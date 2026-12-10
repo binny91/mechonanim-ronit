@@ -280,6 +280,35 @@ ul.tips li{margin:8px 0;line-height:1.8;font-size:22px}
 @media (min-width:900px) and (orientation:landscape){ .cpuzzle .clayout .ctalk{display:flex} }
 @media (max-width:480px){ .cpuzzle .fb .big{font-size:20px} .cpuzzle .fb .fbmore{font-size:15px} .cpuzzle .tbtns .btn{padding:10px 16px} }
 .cpuzzle .fb .big{font-size:21px;line-height:1.35}
+/* ===== live age watch ===== */
+.ageclock{margin:18px auto 6px;max-width:760px;padding:12px 16px 14px;cursor:pointer;background:linear-gradient(160deg,#fff7ed,#fffbeb 55%,#fef3c7);border:3px solid #fcd9a6;border-radius:22px;text-align:center}
+.agetop{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ageic{font-size:26px;line-height:1}
+.agetitle{font-size:22px;font-weight:800;color:#9a3412}
+.ageborn{font-size:13px;color:#a16207}
+.agetiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.agetile{background:#fff;border-radius:14px;padding:6px 2px 5px;box-shadow:0 2px 0 #f3d7a6,0 3px 8px #0000000d;display:flex;flex-direction:column;align-items:center}
+.agetile b{font-size:34px;line-height:1.1;font-weight:800;color:#7c2d12;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.agetile span{font-size:14px;font-weight:700;color:#b45309}
+.agesec b{color:#c2410c}
+.ageextra{margin-top:10px;font-size:16px;color:#78350f;background:#ffffffb0;border-radius:12px;padding:6px 10px}
+.ageextra b{font-variant-numeric:tabular-nums}
+@media (max-width:640px){.agetiles{grid-template-columns:repeat(6,1fr);gap:4px}.agetile{border-radius:10px;padding:5px 0 4px}.agetile b{font-size:24px !important}.agetile span{font-size:11px}.agetile b{font-size:30px}.ageclock{padding:10px 10px 12px}}
+@media (max-height:520px) and (orientation:landscape){.ageclock{margin-top:8px;padding:8px}.agetile b{font-size:26px}}
+/* ===== reusable info button + popover ===== */
+.infowrap{display:inline-flex;position:relative;vertical-align:middle}
+.info-btn{width:28px;height:28px;border-radius:50%;border:2px solid #d97706;background:#fff;color:#b45309;font-weight:900;font-size:17px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;font-family:inherit;box-shadow:0 1px 3px #0002}
+.info-btn:hover,.infowrap.open .info-btn{background:#f59e0b;color:#fff}
+.info-pop{position:fixed;z-index:1000;width:min(360px,calc(100vw - 16px));box-sizing:border-box;background:#fff;border:2px solid #fcd9a6;border-radius:16px;box-shadow:0 10px 30px #0003;padding:14px 16px 12px;text-align:right;direction:rtl;color:#3f2a12;font-size:16px;line-height:1.5}
+.info-pop[hidden]{display:none}
+.info-pop .info-x{position:absolute;left:8px;top:6px;border:none;background:transparent;font-size:18px;color:#92400e;cursor:pointer;padding:4px 6px;line-height:1}
+.info-pop .info-body{padding-left:22px}
+.info-pop b.ih{display:block;font-size:18px;color:#9a3412;margin-bottom:6px}
+.info-pop p{margin:6px 0}
+.info-pop .ismall{font-size:14px;color:#92400e}
+
+.roothome .rgrid{margin:12px 0}
+@media (max-width:640px){.roothome .hero h1{font-size:30px}.roothome .rcard{min-height:0;padding:14px 14px}.roothome .ric,.roothome .ric svg{width:60px;height:60px;font-size:48px}.roothome .rt{font-size:26px}}
 
 </style>
 </head>
@@ -332,7 +361,7 @@ function mathExpr(expr, slotHTML){ const parts = esc(expr).split('___'); return 
 let V = {name:'home'}; let timerH = null;
 function go(v){ if (v.name !== 'lesson' && v.name !== 'clesson' && v.name !== 'cplay' && typeof auStop === 'function') auStop(); if (v.name !== 'cplay' && typeof V !== 'undefined' && V.cpuT) clearTimeout(V.cpuT); V = v; if (timerH){ clearInterval(timerH); timerH = null; } render(); window.scrollTo(0, 0); }
 function render(){ const f = {home: rootHome, prep: home, intro, quiz, finish, review, tips, parent, lessons, lesson, chess: czone, clessons: chessList, clesson, cplay, clevel, cpuzzle, cplevels}[V.name]; document.getElementById('app').innerHTML = f(); after(); }
-function after(){ if (V.name === 'quiz') startTimer(); if (V.name === 'lesson') lessonAfter(); if (V.name === 'clesson' || V.name === 'cplay') clessonAfter(); else if (['chess', 'clessons', 'clevel', 'cpuzzle', 'cplevels'].includes(V.name)) trAfter(); }
+function after(){ if (V.name === 'home') ageStart(); if (V.name === 'quiz') startTimer(); if (V.name === 'lesson') lessonAfter(); if (V.name === 'clesson' || V.name === 'cplay') clessonAfter(); else if (['chess', 'clessons', 'clevel', 'cpuzzle', 'cplevels'].includes(V.name)) trAfter(); }
 // ---------- home
 function nextSuggestion(){
   const dl = daysLeft();
@@ -1289,6 +1318,7 @@ function rootHome(){
   const doneT = DATA.tests.filter(t => stat(t.n).state === 'done').length;
   const nDone = CL.filter(l => cLessonState(l) === 'done').length, A = tAllStats();
   return `<div class="wrap roothome"><div class="hero"><div><h1>שָׁלוֹם רוֹנִי! 👋</h1><div class="muted">מָה עוֹשִׂים הַיּוֹם? · What shall we do today?</div></div></div>
+   ${ageClockHTML()}
    <div class="rgrid">
     <button class="card rcard rprep" data-a="prep"><div class="ric">🧠</div><div class="rt">הכנה למבחן</div><div class="ren">Test Prep</div><div class="muted">מבחני מחוננים, שיעורי כפל וחילוק וטיפים</div><div class="rstat">✓ ${doneT}/${DATA.tests.length} מבחנים</div></button>
     <button class="card rcard rchess" data-a="chess" dir="ltr"><div class="ric">${CHESS_PIECES.wn}</div><div class="rt">Chess Zone</div><div class="ren">עולם השחמט</div><div class="muted">Lessons, puzzles and games</div><div class="rstat">📘 ${nDone}/${CL.length} · 🧩 ${A.solved}/${A.tot} · ⭐ ${A.stars}</div></button>
@@ -1508,6 +1538,108 @@ document.addEventListener('click', e => {
   if (a === 'cpzagain'){ V.z = null; return go({name: 'cpuzzle', lv: V.lv, k: V.k}); }
   if (a === 'cpznext'){ auStop(); if (V.k + 1 < L.puzzles.length) return go({name: 'cpuzzle', lv: V.lv, k: V.k + 1}); return go({name: 'clevel', lv: V.lv, fin: true}); }
 });
+
+// ---------- reusable info button + popover (hover on desktop, tap/click on touch; X or tap outside closes)
+// usage: infoBtnHTML('id', 'button label', '<b>title</b><p>body…</p>')
+function infoBtnHTML(id, label, html){
+  return `<span class="infowrap"><button type="button" class="info-btn" data-info="${id}" aria-label="${label}" aria-expanded="false" aria-controls="infopop-${id}">?</button>
+   <div class="info-pop" id="infopop-${id}" role="dialog" aria-label="${label}" hidden><button type="button" class="info-x" data-infoclose aria-label="סגירה">✕</button><div class="info-body">${html}</div></div></span>`;
+}
+function infoPlace(wrap){
+  const pop = wrap.querySelector('.info-pop'), btn = wrap.querySelector('.info-btn');
+  pop.style.left = '0px'; pop.style.top = '0px';
+  const b = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, m = 8;
+  const w = Math.min(pop.offsetWidth, vw - 2 * m);
+  let left = b.left + b.width / 2 - w / 2;
+  left = Math.max(m, Math.min(left, vw - w - m));
+  const host = wrap.closest('[data-infohost]'); const hb = host ? host.getBoundingClientRect() : b;
+  let top = hb.bottom + 8;
+  if (top + pop.offsetHeight > vh - m && hb.top - 8 - pop.offsetHeight > m) top = hb.top - 8 - pop.offsetHeight;
+  top = Math.max(m, top);
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  pop.style.setProperty('--ax', (b.left + b.width / 2 - left) + 'px');
+}
+function infoOpen(wrap, pinned){ const pop = wrap.querySelector('.info-pop'); document.querySelectorAll('.infowrap.open').forEach(w => { if (w !== wrap) infoClose(w); });
+  pop.hidden = false; wrap.classList.add('open'); if (pinned) wrap.dataset.pinned = '1'; wrap.querySelector('.info-btn').setAttribute('aria-expanded', 'true'); infoPlace(wrap); }
+function infoClose(wrap){ wrap.querySelector('.info-pop').hidden = true; wrap.classList.remove('open'); delete wrap.dataset.pinned; wrap.querySelector('.info-btn').setAttribute('aria-expanded', 'false'); }
+document.addEventListener('click', e => {
+  const x = e.target.closest('[data-infoclose]');
+  if (x){ e.stopPropagation(); infoClose(x.closest('.infowrap')); return; }
+  const btn = e.target.closest('.info-btn');
+  if (btn){ e.stopPropagation(); const w = btn.closest('.infowrap');
+    if (w.dataset.pinned) infoClose(w); else infoOpen(w, true); return; }
+  if (e.target.closest('.info-pop')){ e.stopPropagation(); return; }
+  document.querySelectorAll('.infowrap.open').forEach(infoClose);
+}, true);
+// hover only for real pointers (mouse/trackpad); touch "hover" is ignored so a tap doesn't double-toggle
+document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const w = e.target.closest && e.target.closest('.infowrap'); if (w && !w.classList.contains('open')) infoOpen(w, false); });
+document.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse') return; const w = e.target.closest && e.target.closest('.infowrap'); if (!w || w.dataset.pinned) return;
+  if (e.relatedTarget && w.contains(e.relatedTarget)) return; infoClose(w); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.infowrap.open').forEach(infoClose); });
+window.addEventListener('resize', () => document.querySelectorAll('.infowrap.open').forEach(infoPlace));
+window.addEventListener('scroll', () => document.querySelectorAll('.infowrap.open').forEach(infoPlace), true);
+
+// ---------- live age watch for Roni (Asia/Jerusalem wall-clock, calendar accurate)
+const AGE_BIRTH = {y: 2019, m: 8, d: 10, h: 3, mi: 30, s: 0};
+const AGE_BIRTH_MS = Date.UTC(2019, 7, 10, 0, 30, 0); // 03:30 IDT = 00:30 UTC
+const AGE_FMT = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Jerusalem', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'});
+function ageNow(date){ const o = {}; AGE_FMT.formatToParts(date || new Date()).forEach(p => { if (p.type !== 'literal') o[p.type] = +p.value; }); if (o.hour === 24) o.hour = 0; return {y: o.year, m: o.month, d: o.day, hour: o.hour, minute: o.minute, second: o.second}; }
+function ageDaysInMonth(y, m){ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }  // m 1..12
+function ageDiff(now, b){
+  b = b || AGE_BIRTH;
+  let y = now.y - b.y, m = now.m - b.m, d = now.d - b.d, h = now.hour - b.h, mi = now.minute - b.mi, s = now.second - b.s;
+  if (s < 0){ s += 60; mi--; }
+  if (mi < 0){ mi += 60; h--; }
+  if (h < 0){ h += 24; d--; }
+  if (d < 0){ const pm = now.m === 1 ? 12 : now.m - 1, py = now.m === 1 ? now.y - 1 : now.y; d += ageDaysInMonth(py, pm); m--; }
+  if (m < 0){ m += 12; y--; }
+  return {y, m, d, h, mi, s};
+}
+function ageTotals(nowDate){ nowDate = nowDate || new Date();
+  const days = Math.floor((nowDate.getTime() - AGE_BIRTH_MS) / 86400000);
+  const now = ageNow(nowDate); let yr = now.y;
+  if (now.m < 8 || (now.m === 8 && (now.d < 10 || (now.d === 10 && now.hour * 3600 + now.minute * 60 + now.second < 3 * 3600 + 30 * 60)))) yr--;
+  const next = {y: yr + 1, m: 8, d: 10, hour: 3, minute: 30, second: 0};
+  // countdown in wall-clock units from now to next birthday at 03:30
+  const c = ageDiff(next, {y: now.y, m: now.m, d: now.d, h: now.hour, mi: now.minute, s: now.second});
+  return {days, nextAge: yr + 1 - 2019, c};
+}
+function ageFmt(n){ return Number(n).toLocaleString('he-IL'); }
+function ageClockHTML(){
+  const tiles = [['y', 'שנים'], ['m', 'חודשים'], ['d', 'ימים'], ['h', 'שעות'], ['mi', 'דקות'], ['s', 'שניות']];
+  return `<div class="card ageclock" data-infohost id="ageclock" data-a="agetoggle" role="button" tabindex="0" aria-live="off">
+    <div class="agetop"><span class="ageic" aria-hidden="true">🎂</span><span class="agetitle">הגיל של רוני</span><span class="ageborn">נולדה ב־10.8.2019 בשעה 03:30</span>${infoBtnHTML('age', 'איך מחשבים את הגיל של רוני?', `<b class="ih">איך מחשבים את הגיל של רוני? 🎂</b>
+     <p>🗓️ רוני נולדה ב־<b>10 באוגוסט 2019</b>, בשעה <b>03:30 לפנות בוקר</b> (שעון ישראל).</p>
+     <p>⏳ השעון סופר כמה <b>שנים שלמות</b> עברו מאז 10 באוגוסט, לפי האורך האמיתי של כל חודש ולפי שנים מעוברות.</p>
+     <p>➕ אחר כך הוא סופר את ה<b>חודשים, הימים, השעות, הדקות והשניות</b> שנשארו עד השעה הנוכחית בישראל, ומתעדכן כל שנייה.</p>
+     <p class="ismall">👆 אפשר ללחוץ על השעון כדי לראות כמה ימים רוני חיה ומתי יום ההולדת הבא.</p>`)}</div>
+    <div class="agetiles">${tiles.map(([k, l]) => `<div class="agetile ${k === 's' ? 'agesec' : ''}"><b data-age="${k}">–</b><span>${l}</span></div>`).join('')}</div>
+    <div class="ageextra" id="ageextra" hidden></div></div>`;
+}
+let ageTimer = null, ageExtraOpen = false;
+function ageTick(){
+  const el = document.getElementById('ageclock'); if (!el){ if (ageTimer){ clearInterval(ageTimer); ageTimer = null; } return; }
+  const nowD = new Date(), now = ageNow(nowD), a = ageDiff(now);
+  const vals = {y: a.y, m: a.m, d: a.d, h: a.h, mi: a.mi, s: a.s};
+  el.querySelectorAll('[data-age]').forEach(b => { const v = String(vals[b.dataset.age]); if (b.textContent !== v) b.textContent = v; });
+  const ex = document.getElementById('ageextra');
+  if (ex && ageExtraOpen){ const t = ageTotals(nowD), c = t.c;
+    const parts = [];
+    if (c.m) parts.push(`${c.m} חודשים`); if (c.d) parts.push(`${c.d} ימים`); if (c.h) parts.push(`${c.h} שעות`);
+    if (!parts.length) parts.push(`${c.mi} דקות`);
+    const txt = `🌍 רוני חיה כבר <b>${ageFmt(t.days)}</b> ימים · 🎉 יום ההולדת ה־${t.nextAge}: בעוד ${parts.join(' ו־')}`;
+    if (ex.innerHTML !== txt) ex.innerHTML = txt; }
+}
+function ageDaysToNext(nowD){ // full days until next birthday 03:30 Israel time
+  const now = ageNow(nowD); let yr = now.y;
+  const wallMs = x => Date.UTC(x.y, x.m - 1, x.d, x.hour, x.minute, x.second);
+  let bd = Date.UTC(yr, 7, 10, 3, 30, 0);
+  if (bd <= wallMs(now)) bd = Date.UTC(yr + 1, 7, 10, 3, 30, 0);
+  return Math.floor((bd - wallMs(now)) / 86400000);
+}
+function ageStart(){ ageTick(); if (!ageTimer && document.getElementById('ageclock')) ageTimer = setInterval(ageTick, 250); }
+document.addEventListener('click', e => { if (e.target.closest('.infowrap')) return; const el = e.target.closest('#ageclock'); if (!el) return;
+  ageExtraOpen = !ageExtraOpen; const ex = document.getElementById('ageextra'); if (ex) ex.hidden = !ageExtraOpen; ageTick(); }, true);
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 function chessDeepLink(){ const h = (location.hash || '').toLowerCase(), q = (location.search || '').toLowerCase(); if (h.indexOf('#chess') === 0 || /(^|[?&])chess(=|&|$)/.test(q)){ V = {name: 'chess'}; } }
