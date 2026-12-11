@@ -2360,7 +2360,7 @@ function makeZone(Z){
     const done = doneStep();
     return `<div class="wrap lesson chessui slesson zlesson zone-${Z.key}" dir="${DIR}" lang="${HL}"><div class="top"><button class="btn sm" data-a="${Z.key}">${DIR === 'rtl' ? '→' : '←'} ${Z.title}</button><div class="part">${l.emoji} ${L.indexOf(l) + 1}. ${l.title} ${inf}</div></div>
      <div class="ldots">${dots}</div>
-     <div class="clayout splayout"><div class="ctalk"><div class="lstage cstage"><div class="owlbox">${OWL}</div><div class="bubble cbubble"><div class="btext">${esc(talk)}${s.en ? `<div class="zen" dir="${/^he/.test(CL[s.en.a] || LG) ? 'rtl' : 'ltr'}">${esc(s.en.t)}</div>` : ''}</div><button class="sayb" id="csay" data-a="${A}say" aria-label="${U.again}">🔊</button>${s.en ? `<button class="btn sm zenb" data-a="${A}sayen">${U.en}</button>` : ''}</div></div>${fb}</div>
+     <div class="clayout splayout"><div class="ctalk"><div class="lstage cstage"><div class="owlbox">${OWL}</div><div class="bubble cbubble"><div class="btext">${esc(talk)}${s.en ? `<div class="zen" dir="${/^he/.test(CL[s.en.a] || LG) ? 'rtl' : 'ltr'}">${esc(s.en.t)} <button class="btn sm zenb" data-a="${A}sayen">${U.en}</button></div>` : ''}</div><button class="sayb" id="csay" data-a="${A}say" aria-label="${U.again}">🔊</button></div></div>${fb}</div>
      <div class="cboardcol spcol">${main}</div></div>
      <div class="nav"><button class="btn" data-a="${A}prev" ${V.i === 0 ? 'disabled' : ''}>${U.back}</button>${ctrls}<button class="btn primary ${done ? 'glow' : ''}" data-a="${A}next" ${done ? '' : 'disabled'}>${V.i === n - 1 ? U.finish : U.next}</button></div></div>`;
   };
@@ -2705,7 +2705,7 @@ function aWorld(hi, labels){
 const AG = [['mammal', 100, 140, '🐄'], ['bird', 300, 140, '🐦'], ['reptile', 500, 140, '🦎'], ['amphib', 100, 320, '🐸'], ['fish', 300, 320, '🐟'], ['insect', 500, 320, '🐞']];
 const AGC = {mammal: '#fde68a', bird: '#bae6fd', reptile: '#bbf7d0', amphib: '#d9f99d', fish: '#a5f3fc', insect: '#fecaca'};
 function aGroups(pop){ return `<rect width="600" height="420" fill="#fefce8"/>` + AG.map(([k, x, y, e], i) => `<g ${pop ? `class="sp-pop" style="animation-delay:${i * .8}s"` : ''}><rect x="${x - 88}" y="${y - 78}" width="176" height="160" rx="22" fill="${AGC[k]}" stroke="#fff" stroke-width="4"/>
-   ${aT(x, y - 50, AN_L(k), '#1e293b', 'sp-lbl')}<text x="${x}" y="${y + 52}" font-size="26" text-anchor="middle" opacity=".55">${e}</text><circle cx="${x}" cy="${y + 12}" r="34" fill="#fff" opacity=".7"/></g>`).join(''); }
+   ${aT(x, y - 50, AN_L(k), '#1e293b', 'sp-lbl')}<circle cx="${x}" cy="${y + 12}" r="34" fill="#fff" opacity=".7"/><text x="${x + 62}" y="${y + 70}" font-size="26" text-anchor="middle">${e}</text></g>`).join(''); }
 const AG2 = {mammal: '🐄 🍼', bird: '🪶 🥚', reptile: '🐊 🛡️', amphib: '🐸 💧', fish: '🐟 🌊', insect: '🐜 6'};
 // ---- habitats (scene backgrounds)
 const aSky = (c1, c2) => `<defs><linearGradient id="anSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="600" height="420" fill="url(#anSky)"/>`;
