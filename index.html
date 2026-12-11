@@ -525,6 +525,11 @@ h2.mz-add{color:#166534}h2.mz-sub{color:#9a3412}h2.mz-mul{color:#1e40af}h2.mz-di
 .renglish{background:linear-gradient(160deg,#eff6ff,#fdf2f8);border-color:#93c5fd}
 /* root home with 8 zones: 4 columns on wide screens */
 @media (min-width:1000px){.roothome .rgrid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.roothome .rgrid{gap:7px;margin:8px 0}
+ .roothome .rcard{grid-template-columns:42px 1fr;grid-template-areas:"ic t" "ic en" "st st";justify-items:start;text-align:start;column-gap:6px;row-gap:1px;padding:7px 8px}
+ .roothome .ric,.roothome .ric svg{width:40px;height:40px;font-size:32px;line-height:40px}
+ .roothome .rt{font-size:15px;line-height:1.15}.roothome .ren{font-size:11px}.roothome .rstat{justify-self:start;font-size:11px;padding:1px 6px}
+ .roothome .hero h1{font-size:26px;margin:0}.roothome .hero{padding-bottom:0;margin-bottom:0}}
 /* ANZONE-CSS-END */
 </style>
 </head>
