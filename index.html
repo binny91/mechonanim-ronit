@@ -405,6 +405,89 @@ ul.tips li{margin:8px 0;line-height:1.8;font-size:22px}
 .zone-body .zhero{background:linear-gradient(135deg,#fff1f2,#fdf4ff)}
 .rbody{background:linear-gradient(160deg,#fff1f2,#fdf4ff);border-color:#fda4af}
 
+/* MATHZONE-CSS-START */
+/* ---- Math Zone (אזור חשבון) ---- */
+.rmath{background:linear-gradient(160deg,#fefce8,#ecfdf5);border-color:#fcd34d}
+.mz-x{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mz-hero{position:relative;background:linear-gradient(135deg,#fefce8,#ecfdf5);padding-left:76px}
+.mz-hero > .sayb{right:auto;left:12px;top:12px;transform:none}
+.mz-trh{display:flex;align-items:center;gap:8px;margin:20px 0 10px}
+.mz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:1000px){.mz-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.mz-grid{grid-template-columns:1fr}}
+.mz-card{min-height:0;gap:6px;padding:14px 14px 12px;border-width:3px}
+.mz-card.done{border-color:#86efac;background:#f0fdf4}
+.mz-card.locked{opacity:.55}
+.mz-num{position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;background:#eef1f5}
+.mz-ct{font-size:22px;font-weight:800;padding-left:40px;line-height:1.25}
+.mz-cex{font-size:24px;font-weight:700;color:#334155;text-align:center;background:#f8fafc;border-radius:12px;padding:4px 8px}
+.mz-add .mz-num{background:#dcfce7;color:#166534}.mz-sub .mz-num{background:#ffedd5;color:#9a3412}.mz-mul .mz-num{background:#dbeafe;color:#1e40af}.mz-div .mz-num{background:#f3e8ff;color:#6b21a8}
+h2.mz-add{color:#166534}h2.mz-sub{color:#9a3412}h2.mz-mul{color:#1e40af}h2.mz-div{color:#6b21a8}
+.mz-stars i{color:#d1d5db;font-style:normal;font-size:22px}.mz-stars i.on{color:#f5b301}
+.stars .mz-stars i{font-size:52px}
+.mz-prog{display:flex;align-items:center;gap:10px;justify-content:center;position:relative;flex-wrap:wrap;flex:1}
+.mz-prog .ldots{margin:0}.ldots i.m{background:#f59e0b}
+.mz-prog .mz-say{position:static;transform:none;width:48px;height:48px;font-size:22px}
+.mz-lay{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:900px) and (orientation:landscape){.mz-lay{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.mz-lay.noboard{grid-template-columns:minmax(0,640px);justify-content:center}}
+.mz-prob{text-align:center;padding:16px 14px}
+.mz-tag{display:inline-block;border-radius:999px;padding:3px 14px;font-size:16px;font-weight:700;margin-bottom:4px}
+.mz-tag.g{background:#e0f2fe;color:#075985}.mz-tag.a{background:#fef3c7;color:#92400e}
+.mz-expr{font-size:52px;font-weight:800;line-height:1.2;margin:4px 0}
+.mz-deco{font-size:26px;color:#64748b;font-weight:700}
+.mz-pre{font-size:22px;font-weight:700;margin-top:12px;color:#334155}
+.mz-step{font-size:40px;font-weight:800;margin:6px 0}
+.mz-box{display:inline-block;min-width:1.9em;padding:0 .2em;border-bottom:4px solid var(--blue);color:var(--blue);background:var(--blue-l);border-radius:10px 10px 4px 4px;text-align:center}
+.mz-box.empty{color:#94a3b8}
+.mz-done{margin-top:8px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.mz-dl{font-size:22px;color:var(--green);font-weight:700}
+.mz-solved{font-size:40px;font-weight:800;color:var(--green);margin-top:10px}
+.mz-fb{font-size:20px;line-height:1.6;text-align:start}.mz-fb .big{font-size:22px}
+.mz-hint{margin-top:6px;font-size:19px;font-weight:600}
+.mz-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:12px auto 0}
+.mz-key{min-height:64px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:32px;font-weight:800;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.mz-key:active{transform:scale(.96);background:var(--blue-l)}
+.mz-key.ok{background:var(--green);border-color:var(--green);color:#fff}.mz-key.del{background:#f1f5f9}
+.mz-yn{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}.mz-yn .btn{min-width:200px;min-height:68px}
+.mz-acts{display:flex;justify-content:center;margin-top:12px}
+.mz-col{display:flex;justify-content:center;margin:10px auto 2px;font-size:40px;font-weight:800}
+.mz-op{color:#475569}
+.mz-cgrid{display:grid;grid-template-columns:.9em repeat(var(--n),1.25em);grid-auto-rows:auto}
+.mz-cc{text-align:center;line-height:1.15;min-height:1.15em;border-radius:8px}
+.mz-cc.h{font-size:13px;line-height:1.3;color:#64748b;font-weight:700;min-height:0}
+.mz-cc.c{font-size:20px;min-height:24px;line-height:24px}
+.mz-cc.cur{background:#fef9c3}
+.mz-cc.r{color:var(--green)}
+.mz-carry{color:#dc2626;font-size:20px}
+.mz-new{color:#dc2626;font-size:22px}
+.mz-cc s{color:#94a3b8;text-decoration-thickness:3px;text-decoration-color:#dc2626}
+.mz-line{grid-column:1/-1;height:4px;background:var(--ink);border-radius:2px;margin:2px 0}
+.mz-vis{margin:10px auto 2px;display:flex;flex-direction:column;gap:5px;align-items:center}
+.mz-arow{display:flex;gap:5px}.mz-arow i,.mz-grp i{width:14px;height:14px;border-radius:50%;background:#3b82f6;display:block}
+.mz-grps{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+.mz-grp{display:flex;flex-wrap:wrap;gap:4px;max-width:78px;border:2px dashed #c4b5fd;border-radius:12px;padding:6px;justify-content:center}.mz-grp i{background:#a855f7}
+.mz-wb{padding:12px}
+.mz-wbh{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.mz-board{display:flex;flex-direction:column;gap:6px}
+.mz-btools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mz-bt{border:1px solid var(--line);background:#fff;border-radius:10px;min-width:44px;height:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:16px;font-weight:700;touch-action:manipulation}
+.mz-bt span{font-size:14px}.mz-bt.on{background:var(--blue);border-color:var(--blue);color:#fff}.mz-bt.sz{min-width:40px}
+.mz-sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 1px var(--line);padding:0;touch-action:manipulation}.mz-sw.on{box-shadow:0 0 0 3px var(--blue)}
+.mz-bsep{width:1px;height:28px;background:var(--line);margin:0 2px}
+.mz-bcanvas{display:block;width:100%;border:1px solid var(--line);border-radius:12px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#fff;background-image:linear-gradient(#eef2f7 1px,transparent 1px);background-size:100% 32px;cursor:crosshair}
+@media (max-width:520px){.mz-bt span{display:none}.mz-bt{min-width:40px;height:40px;padding:0 8px}.mz-sw{width:30px;height:30px}}
+.mz-scratch{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column}
+.mz-bar2{display:flex;gap:10px;align-items:center;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid var(--line);background:#fff}
+.mz-ref{font-size:26px;font-weight:800}
+.mz-sbody{flex:1;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom));min-height:0}
+.mz-board.full{flex:1;min-height:0}.mz-board.full .mz-bcanvas{flex:1;min-height:0}
+@media (max-width:640px){.mz-expr{font-size:40px}.mz-step{font-size:32px}.mz-col{font-size:32px}.mz-key{min-height:56px;font-size:28px}.mz-hero{padding-left:64px}.mz-hero h1{font-size:28px}.mz-hero .owl{width:70px;height:78px}.mz-yn .btn{min-width:0;flex:1}}
+/* phone: keep the 🔊 button clear of long zone titles */
+@media (max-width:640px){.chessui .lhero{padding-top:14px}.chessui .lhero > .sayb{width:44px;height:44px;font-size:22px;top:10px;right:10px}.chessui .lhero h1{font-size:28px;padding-right:46px;overflow-wrap:anywhere}.chessui .lhero .owl{width:76px;height:84px}}
+@media (min-width:900px) and (orientation:landscape) and (max-height:900px){.mz-expr{font-size:44px}.mz-step{font-size:34px;margin:2px 0}.mz-col{font-size:34px;margin:4px auto 0}.mz-pre{margin-top:6px;font-size:20px}.mz-key{min-height:46px;font-size:26px}.mz-keys{gap:8px;margin-top:10px}.mz-fb{padding:8px 12px;margin-top:8px}.mz-prob{padding:12px}}
+.mz-cgrid{grid-template-columns:.9em repeat(var(--n),1.5em)}
+@media (max-width:640px){.mz-level .top .part{order:-1;width:100%;font-size:19px}.mz-level .mz-prog{order:2}}
+/* MATHZONE-CSS-END */
 </style>
 </head>
 <body>
@@ -1429,6 +1512,7 @@ function rootHome(){
     <button class="card rcard rspace" data-a="space" dir="ltr"><div class="ric">🚀</div><div class="rt">Space Zone</div><div class="ren">עולם החלל</div><div class="muted">Earth, Moon, planets & stars</div><div class="rstat">🪐 ${spaceHomeStat()}/${SL.length} lessons</div></button>
     <button class="card rcard rearth" data-a="earth" dir="ltr"><div class="ric">🌦️</div><div class="rt">Earth & Weather</div><div class="ren">כדור הארץ ומזג האוויר</div><div class="muted">Rain, volcanoes, rainbows & magnets</div><div class="rstat">🌍 ${ZONES.earth.homeStat()}/${ZONES.earth.L.length} lessons</div></button>
     <button class="card rcard rbody" data-a="body" dir="ltr"><div class="ric">🫀</div><div class="rt">How the Body Works</div><div class="ren">גוף האדם</div><div class="muted">Heart, lungs, brain, bones & senses</div><div class="rstat">🫀 ${ZONES.body.homeStat()}/${ZONES.body.L.length} lessons</div></button>
+    <button class="card rcard rmath" data-a="math"><div class="ric">🧮</div><div class="rt">אזור חשבון</div><div class="ren">Math Zone</div><div class="muted">חיבור, חיסור, כפל וחילוק</div><div class="rstat">🧮 ${ZONES.math.homeStat()}/${ZONES.math.L.length} שלבים</div></button>
    </div>
    <div class="foot"><button class="btn" data-a="parent">👨‍👧 אזור הורים</button></div></div>`;
 }
@@ -2523,6 +2607,450 @@ makeZone({key: 'body', lkey: 'blesson', data: BODY_DATA, title: 'How the Body Wo
   zoneInfo: (d, n) => `<b class="ih">How the Body Works zone 🫀</b><p>Each lesson has short animated scenes, then <b>placement puzzles</b>: tap or drag the card or picture to the right spot on the body.</p><p>Chachmit tells you why each try is right or wrong. Tap <b>?</b> on every screen for the science and math behind it.</p><p>Lessons open one after another. You finished <b>${d} of ${n}</b>.</p>`,
   defs: BDEF, scenes: BODY_SCENES, boards: BODY_BOARDS, over: BODY_OVER});
 
+// MATHZONE-START
+const MATH_HE = {"zone_title": "אֵזוֹר חֶשְׁבּוֹן", "zone_blurb": "חִיבּוּר, חִיסּוּר, כֶּפֶל וְחִילּוּק – שָׁלָב אַחֲרֵי שָׁלָב, עִם חַכְמִית.", "zone_hello": "שָׁלוֹם רוֹנִי! בְּרוּכָה הַבָּאָה לְאֵזוֹר הַחֶשְׁבּוֹן. בַּחֲרִי שָׁלָב, וְנִפְתּוֹר יַחַד צַעַד אַחֲרֵי צַעַד.", "zone_done": "סִייַּמְתְּ {n} מִתּוֹךְ {t} שְׁלַבִּים", "zone_info": "<b>אֵיךְ עוֹבֵד אֵזוֹר הַחֶשְׁבּוֹן? 🧮</b><p>יֵשׁ אַרְבָּעָה מַסְלוּלִים: חִיבּוּר, חִיסּוּר, כֶּפֶל וְחִילּוּק. בְּכָל מַסְלוּל הַשְּׁלַבִּים נִפְתָּחִים אֶחָד אַחֲרֵי הַשֵּׁנִי.</p><p>בְּכָל שָׁלָב יֵשׁ תַּרְגִּילִים חֲדָשִׁים בְּכָל פַּעַם. בַּתַּרְגִּילִים הָרִאשׁוֹנִים פּוֹתְרִים צַעַד אַחֲרֵי צַעַד, וּבַסּוֹף פּוֹתְרִים לְבַד.</p><p>⭐ כּוֹכָבִים: שְׁלוֹשָׁה כּוֹכָבִים כְּשֶׁכִּמְעַט כָּל הַתַּרְגִּילִים נְכוֹנִים כְּבָר בַּנִּיסָּיוֹן הָרִאשׁוֹן.</p><p>✍️ בְּלוּחַ הַטְּיוּטָה אֶפְשָׁר לִכְתּוֹב וּלְחַשֵּׁב בָּעִיפָּרוֹן אוֹ בָּאֶצְבַּע. הַלּוּחַ לֹא נִבְדָּק – הוּא רַק בִּשְׁבִילֵךְ.</p><p>מַסְלוּל הַחִילּוּק נִפְתָּח אַחֲרֵי הַשָּׁלָב הָרִאשׁוֹן בְּכֶפֶל, כִּי חִילּוּק מִשְׁתַּמֵּשׁ בְּכֶפֶל.</p>", "tr_add": "חִיבּוּר עַד 1,000", "tr_sub": "חִיסּוּר עַד 1,000", "tr_mul": "כֶּפֶל עַד 100", "tr_div": "חִילּוּק עַד 100", "m1_t": "חִיבּוּר עַד 20", "m1_s": "הַשְׁלָמָה לְעֶשֶׂר", "m2_t": "חִיבּוּר עַד 100 בְּלִי הֲמָרָה", "m2_s": "עֲשָׂרוֹת וְאָז אֲחָדוֹת", "m3_t": "חִיבּוּר עַד 100 עִם הֲמָרָה", "m3_s": "חִיבּוּר בִּמְאוּנָּךְ וַהֲמָרָה", "m4_t": "חִיבּוּר עַד 1,000", "m4_s": "אֲחָדוֹת, עֲשָׂרוֹת וּמֵאוֹת", "m5_t": "חִיסּוּר עַד 20", "m5_s": "מוֹרִידִים עַד הָעֶשֶׂר", "m6_t": "חִיסּוּר עַד 100 בְּלִי פְּרִיטָה", "m6_s": "עֲשָׂרוֹת וְאָז אֲחָדוֹת", "m7_t": "חִיסּוּר עַד 100 עִם פְּרִיטָה", "m7_s": "פְּרִיטָה בְּחִיסּוּר", "m8_t": "חִיסּוּר עַד 1,000", "m8_s": "פְּרִיטָה שֶׁל עֲשֶׂרֶת וְשֶׁל מֵאָה", "m9_t": "כֶּפֶל בְּ־2, 5, 10", "m9_s": "כֶּפֶל כְּחִיבּוּר חוֹזֵר", "m10_t": "כֶּפֶל בְּ־3, 4, 6", "m10_s": "כֶּפֶל בְּעֶזְרַת מָה שֶׁכְּבָר יוֹדְעִים", "m11_t": "לוּחַ הַכֶּפֶל עַד 10×10", "m11_s": "כָּל לוּחַ הַכֶּפֶל", "m12_t": "חִילּוּק בְּ־2, 5, 10", "m12_s": "חִילּוּק כַּחֲלוּקָּה שָׁוֶוה", "m13_t": "חִילּוּק עַד 100", "m13_s": "חִילּוּק בְּעֶזְרַת לוּחַ הַכֶּפֶל", "m1_i": "מְחַבְּרִים עַד עֶשְׂרִים. כְּשֶׁעוֹבְרִים אֶת הָעֶשֶׂר, קוֹדֶם מַשְׁלִימִים לְעֶשֶׂר, וְאַחַר כָּךְ מוֹסִיפִים אֶת מָה שֶׁנִּשְׁאַר.", "m2_i": "מְחַבְּרִים מִסְפָּרִים עַד מֵאָה. קוֹדֶם מוֹסִיפִים אֶת הָעֲשָׂרוֹת, וְאַחַר כָּךְ אֶת הָאֲחָדוֹת.", "m3_i": "כּוֹתְבִים אֶת הַמִּסְפָּרִים אֶחָד מִתַּחַת לַשֵּׁנִי. מַתְחִילִים מֵהָאֲחָדוֹת. אִם יוֹצֵא עֶשֶׂר אוֹ יוֹתֵר, מַעֲבִירִים עֲשֶׂרֶת אַחַת לְטוּר הָעֲשָׂרוֹת.", "m4_i": "עַכְשָׁיו מִסְפָּרִים גְּדוֹלִים, עַד אֶלֶף! מְחַבְּרִים אֲחָדוֹת, אַחַר כָּךְ עֲשָׂרוֹת, וּבַסּוֹף מֵאוֹת.", "m5_i": "מְחַסְּרִים עַד עֶשְׂרִים. קוֹדֶם מוֹרִידִים עַד הָעֶשֶׂר, וְאַחַר כָּךְ מוֹרִידִים אֶת מָה שֶׁנִּשְׁאַר.", "m6_i": "מְחַסְּרִים מִסְפָּרִים עַד מֵאָה. קוֹדֶם מוֹרִידִים אֶת הָעֲשָׂרוֹת, וְאַחַר כָּךְ אֶת הָאֲחָדוֹת.", "m7_i": "מְחַסְּרִים בִּמְאוּנָּךְ. אִם אִי אֶפְשָׁר לְהוֹרִיד בָּאֲחָדוֹת, פּוֹרְטִים עֲשֶׂרֶת אַחַת לְעֶשֶׂר אֲחָדוֹת.", "m8_i": "מְחַסְּרִים מִסְפָּרִים עַד אֶלֶף. בְּכָל טוּר שׁוֹאֲלִים: אֶפְשָׁר לְהוֹרִיד? אִם לֹא, פּוֹרְטִים מֵהַטּוּר שֶׁמִּשְּׂמֹאל.", "m9_i": "כֶּפֶל הוּא חִיבּוּר חוֹזֵר. שָׁלוֹשׁ פְּעָמִים חָמֵשׁ, זֶה חָמֵשׁ וְעוֹד חָמֵשׁ וְעוֹד חָמֵשׁ.", "m10_i": "כּוֹפְלִים בְּשָׁלוֹשׁ, בְּאַרְבַּע וּבְשֵׁשׁ, בְּעֶזְרַת כֶּפֶל שֶׁאַתְּ כְּבָר יוֹדַעַת.", "m11_i": "כָּל לוּחַ הַכֶּפֶל, עַד עֶשֶׂר כְּפוּל עֶשֶׂר. בְּשֶׁבַע, בִּשְׁמוֹנֶה וּבְתֵשַׁע יֵשׁ טְרִיקִים שֶׁעוֹזְרִים.", "m12_i": "חִילּוּק הוּא חֲלוּקָּה שָׁוֶוה. מְחַלְּקִים לִקְבוּצוֹת שָׁווֹת, וּבוֹדְקִים בְּעֶזְרַת כֶּפֶל.", "m13_i": "מְחַלְּקִים מִסְפָּרִים עַד מֵאָה. שׁוֹאֲלִים: הַמִּסְפָּר הַזֶּה, כְּפוּל כַּמָּה, נוֹתֵן אֶת הַמִּסְפָּר הַגָּדוֹל?", "m1_h": "<b>הַשְׁלָמָה לְעֶשֶׂר</b><p>{e1}</p><p>מְפָרְקִים אֶת 5 לִשְׁנֵי חֲלָקִים: 2 וּ־3.</p><p>{e2}, וְאָז {e3}.</p><p>עֶשֶׂר הוּא תַּחֲנָה נוֹחָה: מְאוֹד קַל לְהַמְשִׁיךְ מִמֶּנּוּ.</p>", "m2_h": "<b>עֲשָׂרוֹת וְאָז אֲחָדוֹת</b><p>{e1}</p><p>מְפָרְקִים אֶת 32 לְ־30 וּ־2.</p><p>קוֹדֶם עֲשָׂרוֹת: {e2}</p><p>וְאָז אֲחָדוֹת: {e3}</p>", "m3_h": "<b>חִיבּוּר בִּמְאוּנָּךְ וַהֲמָרָה</b><p>כּוֹתְבִים אֲחָדוֹת מִתַּחַת לָאֲחָדוֹת, וַעֲשָׂרוֹת מִתַּחַת לָעֲשָׂרוֹת.</p><p>{e1}: בָּאֲחָדוֹת {e2}. כּוֹתְבִים 2, וְאֶת הָעֲשֶׂרֶת מַעֲבִירִים לְטוּר הָעֲשָׂרוֹת (1 קָטָן לְמַעְלָה).</p><p>בָּעֲשָׂרוֹת: {e3}. הַתְּשׁוּבָה: 82.</p><p>לָמָּה? עֶשֶׂר אֲחָדוֹת הֵן בְּדִיּוּק עֲשֶׂרֶת אַחַת. הֲמָרָה הִיא לְהַחֲלִיף עֶשֶׂר אֲחָדוֹת בַּעֲשֶׂרֶת אַחַת.</p>", "m4_h": "<b>חִיבּוּר עַד 1,000</b><p>כְּמוֹ בְּחִיבּוּר עַד 100, רַק עִם עוֹד טוּר: מֵאוֹת.</p><p>אֲחָדוֹת ← עֲשָׂרוֹת ← מֵאוֹת. מַתְחִילִים תָּמִיד מֵהָאֲחָדוֹת, מִיָּמִין.</p><p>אִם בָּעֲשָׂרוֹת יוֹצֵא 10 אוֹ יוֹתֵר, מַעֲבִירִים מֵאָה אַחַת לְטוּר הַמֵּאוֹת, כִּי עֶשֶׂר עֲשָׂרוֹת הֵן מֵאָה אַחַת.</p><p>{e1}</p>", "m5_h": "<b>מוֹרִידִים עַד הָעֶשֶׂר</b><p>{e1}</p><p>מְפָרְקִים אֶת 5 לְ־3 וּ־2.</p><p>{e2}, וְאָז {e3}.</p><p>מוֹרִידִים קוֹדֶם עַד הָעֶשֶׂר, כִּי מֵעֶשֶׂר קַל לְהַמְשִׁיךְ.</p>", "m6_h": "<b>עֲשָׂרוֹת וְאָז אֲחָדוֹת</b><p>{e1}</p><p>מְפָרְקִים אֶת 35 לְ־30 וּ־5.</p><p>קוֹדֶם עֲשָׂרוֹת: {e2}</p><p>וְאָז אֲחָדוֹת: {e3}</p>", "m7_h": "<b>פְּרִיטָה בְּחִיסּוּר</b><p>{e1}</p><p>בָּאֲחָדוֹת: 2 פָּחוֹת 7? אִי אֶפְשָׁר, כִּי 2 קָטָן מִ־7.</p><p>פּוֹרְטִים עֲשֶׂרֶת אַחַת מֵהַ־5: נִשְׁאָרוֹת 4 עֲשָׂרוֹת, וְהָאֲחָדוֹת נִהְיוֹת 12.</p><p>{e2}. בָּעֲשָׂרוֹת: {e3}. הַתְּשׁוּבָה: 25.</p><p>בְּדִיקָה בְּחִיבּוּר: {e4} ✓</p>", "m8_h": "<b>חִיסּוּר עַד 1,000</b><p>בְּכָל טוּר שׁוֹאֲלִים: אֶפְשָׁר לְהוֹרִיד?</p><p>אִם לֹא, פּוֹרְטִים מֵהַטּוּר שֶׁמִּשְּׂמֹאל: עֲשֶׂרֶת אַחַת הִיא עֶשֶׂר אֲחָדוֹת, וּמֵאָה אַחַת הִיא עֶשֶׂר עֲשָׂרוֹת.</p><p>{e1}</p><p>תָּמִיד אֶפְשָׁר לִבְדּוֹק בַּחִיבּוּר: הַתְּשׁוּבָה וְעוֹד הַמִּסְפָּר שֶׁהוֹרַדְנוּ צְרִיכִים לָתֵת אֶת הַמִּסְפָּר הַגָּדוֹל.</p>", "m9_h": "<b>כֶּפֶל כְּחִיבּוּר חוֹזֵר</b><p>{e1}</p><p>\"3 פְּעָמִים 5\": שָׁלוֹשׁ קְבוּצוֹת, וּבְכָל אַחַת 5.</p><p>בַּמַּעֲרָךְ: 3 שׁוּרוֹת שֶׁל 5 נְקוּדּוֹת.</p><p>הַסֵּדֶר לֹא מְשַׁנֶּה: {e2}</p><p>טְרִיק: כְּפוּל 10 מוֹסִיפִים אֶפֶס. {e3}</p>", "m10_h": "<b>כֶּפֶל בְּעֶזְרַת מָה שֶׁכְּבָר יוֹדְעִים</b><p>כְּפוּל 4 = כְּפוּל 2, וְעוֹד פַּעַם כְּפוּל 2: {e1}</p><p>כְּפוּל 3 = כְּפוּל 2 וְעוֹד פַּעַם אַחַת: {e2}</p><p>כְּפוּל 6 = כְּפוּל 5 וְעוֹד פַּעַם אַחַת: {e3}</p>", "m11_h": "<b>טְרִיקִים לְלוּחַ הַכֶּפֶל</b><p>כְּפוּל 9 = כְּפוּל 10, פָּחוֹת פַּעַם אַחַת: {e1}</p><p>כְּפוּל 7 וּכְפוּל 8 = כְּפוּל 5, וְעוֹד מָה שֶׁנִּשְׁאַר: {e2}</p><p>הַסֵּדֶר לֹא מְשַׁנֶּה: {e3}</p>", "m12_h": "<b>חִילּוּק כַּחֲלוּקָּה שָׁוֶוה</b><p>{e1}: יֵשׁ 15 סוּכָּרִיּוֹת, וּמְחַלְּקִים אוֹתָן לְ־5 יְלָדִים שָׁוֶוה בְּשָׁוֶוה. כָּל יֶלֶד מְקַבֵּל 3.</p><p>בּוֹדְקִים בְּכֶפֶל: {e2} ✓</p><p>בְּיִשְׂרָאֵל כּוֹתְבִים חִילּוּק עִם שְׁתֵּי נְקוּדּוֹת (:). בִּסְפָרִים אֲחֵרִים כּוֹתְבִים ÷.</p>", "m13_h": "<b>חִילּוּק בְּעֶזְרַת לוּחַ הַכֶּפֶל</b><p>{e1}</p><p>שׁוֹאֲלִים: 8 כְּפוּל כַּמָּה זֶה 72?</p><p>{e2}, אָז {e3}.</p><p>חִילּוּק וְכֶפֶל הֵם מִשְׁפָּחָה: כָּל תַּרְגִּיל כֶּפֶל נוֹתֵן שְׁנֵי תַּרְגִּילֵי חִילּוּק.</p>", "p_make10": "כַּמָּה חָסֵר עַד 10?", "p_addrest": "וְעַכְשָׁיו מוֹסִיפִים אֶת מָה שֶׁנִּשְׁאַר:", "p_down10": "קוֹדֶם מוֹרִידִים עַד 10:", "p_subrest": "וְעַכְשָׁיו מוֹרִידִים אֶת מָה שֶׁנִּשְׁאַר:", "p_addtens": "קוֹדֶם מוֹסִיפִים אֶת הָעֲשָׂרוֹת:", "p_addones": "וְעַכְשָׁיו מוֹסִיפִים אֶת הָאֲחָדוֹת:", "p_subtens": "קוֹדֶם מוֹרִידִים אֶת הָעֲשָׂרוֹת:", "p_subones": "וְעַכְשָׁיו מוֹרִידִים אֶת הָאֲחָדוֹת:", "col_o": "אֲחָדוֹת", "col_t": "עֲשָׂרוֹת", "col_h": "מֵאוֹת", "colh_o": "הָאֲחָדוֹת", "colh_t": "הָעֲשָׂרוֹת", "colh_h": "הַמֵּאוֹת", "p_coladd": "מְחַבְּרִים בְּטוּר {c}:", "p_canq": "בְּטוּר {c}: {e}. אֶפְשָׁר לְהוֹרִיד?", "p_colsub": "מְחַסְּרִים בְּטוּר {c}:", "yn_yes": "כֵּן, אֶפְשָׁר", "yn_no": "לֹא, צָרִיךְ לִפְרוֹט", "p_skip": "מְחַבְּרִים עוֹד {n}:", "p_double": "קוֹדֶם כּוֹפְלִים בְּ־2:", "p_five": "קוֹדֶם כּוֹפְלִים בְּ־5:", "p_ten": "קוֹדֶם כּוֹפְלִים בְּ־10:", "p_dbl2": "וְעַכְשָׁיו מַכְפִּילִים: עוֹד פַּעַם אוֹתוֹ דָּבָר!", "p_plusone": "וְעַכְשָׁיו מוֹסִיפִים עוֹד פַּעַם אַחַת {n}:", "p_minusone": "וְעַכְשָׁיו מוֹרִידִים פַּעַם אַחַת {n}:", "p_rest": "עַכְשָׁיו כּוֹפְלִים אֶת מָה שֶׁנִּשְׁאַר:", "p_join": "וְעַכְשָׁיו מְחַבְּרִים אֶת שְׁנֵי הַחֲלָקִים:", "p_thinkmul": "חוֹשְׁבִים עַל כֶּפֶל: כַּמָּה חָסֵר כָּאן?", "p_solve": "פִּתְרִי אֶת הַתַּרְגִּיל:", "p_alone": "עַכְשָׁיו לְבַד!", "p_guided": "פּוֹתְרִים יַחַד, צַעַד אַחֲרֵי צַעַד", "f_ok": "נָכוֹן!", "f_okcarry": "נָכוֹן! {n} זֶה עֲשֶׂרֶת אַחַת וְעוֹד {d}. כּוֹתְבִים {d}, וּמַעֲבִירִים 1 לְטוּר {c}.", "f_okcarry_h": "נָכוֹן! {n} עֲשָׂרוֹת הֵן מֵאָה אַחַת וְעוֹד {d} עֲשָׂרוֹת. כּוֹתְבִים {d}, וּמַעֲבִירִים 1 לְטוּר הַמֵּאוֹת.", "f_borrow": "נָכוֹן! {a} קָטָן מִ־{b}, אָז פּוֹרְטִים: לוֹקְחִים 1 מִטּוּר {c}, וְ־{a} נִהְיֶה {a10}.", "f_noborrow": "נָכוֹן! {a} לֹא קָטָן מִ־{b}, אָז אֶפְשָׁר לְהוֹרִיד בְּלִי לִפְרוֹט.", "f_nocan": "אִי אֶפְשָׁר לְהוֹרִיד: {a} קָטָן מִ־{b}. צָרִיךְ לִפְרוֹט.", "f_nocan2": "דַּוְוקָא אֶפְשָׁר: {a} לֹא קָטָן מִ־{b}, אָז אֶפְשָׁר לְהוֹרִיד בְּלִי לִפְרוֹט.", "f_forgotcarry": "כִּמְעַט! שָׁכַחְתְּ אֶת הַ־1 הַקָּטָן שֶׁהֶעֱבַרְנוּ לְמַעְלָה.", "f_fullsum": "כִּמְעַט! כִּתְבִי כָּאן אֶת כָּל הַסְּכוּם שֶׁל הַטּוּר, וַאֲנִי אֶכְתּוֹב אֶת הַסִּפְרָה וְאַעֲבִיר אֶת הָעֲשֶׂרֶת.", "f_forgotborrow": "שִׂימִי לֵב: פָּרַטְנוּ מֵהַטּוּר הַזֶּה, אָז בִּמְקוֹם {a} נִשְׁאַר {b}.", "f_reversed": "שִׂימִי לֵב: מוֹרִידִים אֶת הַמִּסְפָּר הַתַּחְתּוֹן מֵהַמִּסְפָּר הָעֶלְיוֹן.", "f_near": "קָרוֹב מְאוֹד! בִּדְקִי שׁוּב.", "f_tens": "בִּדְקִי שׁוּב אֶת הָעֲשָׂרוֹת.", "f_addnotsub": "זֶה תַּרְגִּיל חִיסּוּר: מוֹרִידִים, לֹא מוֹסִיפִים.", "f_addnotmul": "זֶה כֶּפֶל, לֹא חִיבּוּר.", "f_notyet": "עוֹד לֹא. נַסִּי שׁוּב.", "f_reveal": "הַתְּשׁוּבָה הִיא {n}. בּוֹאִי נַמְשִׁיךְ, וּבַפַּעַם הַבָּאָה זֶה יַצְלִיחַ!", "f_done": "כָּל הַכָּבוֹד! {e}", "h_make10": "כַּמָּה חָסֵר לְ־{a} כְּדֵי לְהַגִּיעַ לְ־10? אֶפְשָׁר לִסְפּוֹר עַל הָאֶצְבָּעוֹת.", "h_down10": "כַּמָּה צָרִיךְ לְהוֹרִיד מִ־{a} כְּדֵי לְהַגִּיעַ בְּדִיּוּק לְ־10?", "h_col": "נַסִּי לְחַשֵּׁב אֶת הַטּוּר הַזֶּה: {e}", "h_carry": "אַל תִּשְׁכְּחִי אֶת הַ־1 הַקָּטָן שֶׁהֶעֱבַרְנוּ!", "h_borrowq": "בּוֹדְקִים: הַאִם {a} קָטָן מִ־{b}?", "h_borrowcalc": "אַחֲרֵי הַפְּרִיטָה יֵשׁ לָנוּ {a}. כַּמָּה זֶה {a} פָּחוֹת {b}?", "h_skip": "מַתְחִילִים מִ־{a} וְסוֹפְרִים עוֹד {b}.", "h_mulrep": "אֶפְשָׁר לְחַבֵּר: {e}", "h_div": "נַסִּי אֶת לוּחַ הַכֶּפֶל שֶׁל {d}: {e}", "h_tensfirst": "מוֹסִיפִים רַק עֲשָׂרוֹת: {e}", "h_add": "נַסִּי לְפָרֵק: {e}", "h_sub": "נַסִּי לְפָרֵק: {e}", "b_check": "בְּדִיקָה", "b_next": "לַתַּרְגִּיל הַבָּא", "b_gotit": "הֵבַנְתִּי, מַמְשִׁיכִים", "b_back": "אֵזוֹר חֶשְׁבּוֹן", "b_home": "דַּף הַבַּיִת", "b_again": "עוֹד סִיבּוּב", "b_nextlv": "לַשָּׁלָב הַבָּא", "b_board": "לוּחַ טְיוּטָה", "b_full": "מָסָךְ מָלֵא", "b_hide": "לְהַסְתִּיר", "b_show": "לְהַצִּיג", "b_done": "סִיּוּם", "wb_pen": "עֵט", "wb_eraser": "מַחַק", "wb_undo": "בַּטֵּל", "wb_clear": "נַקֵּה", "wb_hint": "כּוֹתְבִים בָּעִיפָּרוֹן אוֹ בָּאֶצְבַּע. זוֹ טְיוּטָה בִּשְׁבִילֵךְ – הִיא לֹא נִבְדֶּקֶת.", "lv_locked": "יִיפָּתַח אַחֲרֵי הַשָּׁלָב הַקּוֹדֵם", "lv_lockdiv": "יִיפָּתַח אַחֲרֵי כֶּפֶל בְּ־2, 5, 10", "lv_new": "חָדָשׁ", "lv_done": "הוּשְׁלַם", "lv_prog": "בְּתַהֲלִיךְ", "end_t": "כָּל הַכָּבוֹד, רוֹנִי!", "end_s": "סִייַּמְתְּ אֶת הַשָּׁלָב: {t}", "end_score": "נָכוֹן בַּנִּיסָּיוֹן הָרִאשׁוֹן: {a} מִתּוֹךְ {b}", "end_next": "הַשָּׁלָב הַבָּא נִפְתָּח!", "prob_of": "תַּרְגִּיל {a} מִתּוֹךְ {b}"};
+const MATH_AUDIO = {"zone_hello": "math/5e1da4ce71", "m1_i": "math/9093799351", "m2_i": "math/1fc49d3592", "m3_i": "math/ba89c001bf", "m4_i": "math/7161bbc2fe", "m5_i": "math/302fa0acd8", "m6_i": "math/adfdfe1858", "m7_i": "math/ae90cf790e", "m8_i": "math/0702f6005b", "m9_i": "math/c0aae50091", "m10_i": "math/dc56aa39b7", "m11_i": "math/7f1144b651", "m12_i": "math/e58864198b", "m13_i": "math/640ab3771e"};
+// ================= MATH ZONE (אזור חשבון): Hebrew 2nd-grade arithmetic in levels, Binny's Lab style =================
+// Views: 'math' (map) and 'mlevel' (practice). Progress: S.math = {lv: {<id>: {stars, runs, doneAt}}, run: {...}}.
+// Handwriting (scratchpad, never graded) lives in its own key 'ronitGifted.ink.v1' so progress stays small.
+(function(){
+const MH = MATH_HE, MA = MATH_AUDIO;
+const mt = (k, o) => { let s = MH[k] != null ? MH[k] : k; if (o) s = s.replace(/\{(\w+)\}/g, (m, x) => o[x] != null ? o[x] : m); return s; };
+const LI = s => '\u2066' + s + '\u2069';               // LTR isolate inside Hebrew text (esc() turns it into <bdi dir=ltr>)
+const MTX = (k, o) => H(mt(k, o));                       // escaped + niqqud toggle
+const XE = s => `<bdi dir="ltr" class="mz-x">${esc(s)}</bdi>`; // expression inside info HTML
+const MI = (k, o) => tx(mt(k, o));                       // info HTML (trusted, ours)
+const MINUS = '\u2212';
+// ---------- seeded random
+function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const RI = (R, a, b) => a + Math.floor(R() * (b - a + 1));
+const PICK = (R, arr) => arr[Math.floor(R() * arr.length)];
+const dig = (n, k) => { const d = []; for (let i = 0; i < k; i++){ d.push(n % 10); n = Math.floor(n / 10); } return d; }; // ones first
+const COLN = ['o', 't', 'h'];
+// ---------- step builders
+const num = (pre, e, a, o) => Object.assign({k: 'num', pre, e, a}, o || {});
+function wrongCommon(op, x, y, a){
+  return v => {
+    if (op === '-' && v === x + y) return mt('f_addnotsub');
+    if (op === 'x' && v === x + y && x + y !== a) return mt('f_addnotmul');
+    if (op === '-' && v === y - x && y > x) return mt('f_reversed');
+    const d = Math.abs(v - a);
+    if (d === 1) return mt('f_near');
+    if ((op === '+' || op === '-') && (d === 10 || d === 20)) return mt('f_tens');
+    if (op === 'x' && (d === x || d === y)) return mt('f_near');
+    return null;
+  };
+}
+const OPS = {'+': '+', '-': MINUS, 'x': '×', ':': ':'};
+const ex = (x, op, y) => `${x} ${OPS[op]} ${y}`;
+function decompHint(op, x, y){
+  if (op === '+'){ if (y >= 10 && y % 10) return mt('h_add', {e: LI(`${x} + ${y} = ${x} + ${y - y % 10} + ${y % 10}`)}); if (x < 10 && x + y > 10 && y < 10) return mt('h_add', {e: LI(`${x} + ${y} = ${x} + ${10 - x} + ${y - (10 - x)}`)}); if (y < 10 && x % 10 + y > 10) { const r = 10 - x % 10; return mt('h_add', {e: LI(`${x} + ${y} = ${x} + ${r} + ${y - r}`)}); } return mt('h_col', {e: LI(ex(x, '+', y))}); }
+  if (op === '-'){ if (y >= 10 && y % 10) return mt('h_sub', {e: LI(`${x} ${MINUS} ${y} = ${x} ${MINUS} ${y - y % 10} ${MINUS} ${y % 10}`)}); const r = x % 10; if (y < 10 && y > r && r > 0) return mt('h_sub', {e: LI(`${x} ${MINUS} ${y} = ${x} ${MINUS} ${r} ${MINUS} ${y - r}`)}); return mt('h_col', {e: LI(ex(x, '-', y))}); }
+  if (op === 'x'){ const s = Math.min(x, y), b = Math.max(x, y); if (s <= 5) return mt('h_mulrep', {e: LI(Array(s).fill(b).join(' + '))}); return mt('h_mulrep', {e: LI(`5 × ${b} + ${s - 5} × ${b}`)}); }
+  return mt('h_div', {d: LI(y), e: LI(`${y} × ? = ${x}`)});
+}
+function direct(op, x, y){
+  const a = op === '+' ? x + y : op === '-' ? x - y : op === 'x' ? x * y : x / y;
+  return {e: ex(x, op, y), a, op, x, y, direct: true, steps: [num(mt('p_solve'), ex(x, op, y) + ' = ?', a, {hint: decompHint(op, x, y), wrong: wrongCommon(op, x, y, a)})]};
+}
+// column addition (ones -> tens -> hundreds)
+function colAdd(x, y, n){
+  const dx = dig(x, n), dy = dig(y, n), steps = []; let c = 0;
+  for (let i = 0; i < n; i++){
+    const s = dx[i] + dy[i] + c, e = c ? `${dx[i]} + ${dy[i]} + 1` : `${dx[i]} + ${dy[i]}`, last = i === n - 1, cc = c;
+    steps.push(num(mt('p_coladd', {c: mt('colh_' + COLN[i])}), e + ' = ?', s, {colI: i,
+      ok: s >= 10 && !last ? (i === 0 ? mt('f_okcarry', {n: LI(s), d: LI(s % 10), c: mt('colh_t')}) : mt('f_okcarry_h', {n: LI(s), d: LI(s % 10)})) : '',
+      hint: cc ? mt('h_carry') + ' ' + mt('h_col', {e: LI(e)}) : mt('h_col', {e: LI(e)}),
+      wrong: v => (cc && v === s - 1) ? mt('f_forgotcarry') : (s >= 10 && v === s % 10) ? mt('f_fullsum') : Math.abs(v - s) === 1 ? mt('f_near') : null,
+      fx: {w: [i, last ? s : s % 10], c: (!last && s >= 10) ? i + 1 : null}}));
+    c = s >= 10 ? 1 : 0;
+  }
+  return {e: ex(x, '+', y), a: x + y, op: '+', x, y, col: {op: '+', n, dx, dy}, steps};
+}
+// column subtraction with "can we take away?" decisions and borrowing
+function colSub(x, y, n){
+  const dx = dig(x, n), dy = dig(y, n), top = dx.slice(), lent = [], steps = [];
+  for (let i = 0; i < n; i++){
+    const need = top[i] < dy[i], ch = mt('colh_' + COLN[i]), a0 = top[i];
+    steps.push({k: 'yn', colI: i, pre: mt('p_canq', {c: ch, e: LI(`${a0} ${MINUS} ${dy[i]}`)}), ans: !need,
+      ok: need ? mt('f_borrow', {a: LI(a0), b: LI(dy[i]), c: mt('colh_' + COLN[i + 1]), a10: LI(a0 + 10)}) : mt('f_noborrow', {a: LI(a0), b: LI(dy[i])}),
+      bad: need ? mt('f_nocan', {a: LI(a0), b: LI(dy[i])}) : mt('f_nocan2', {a: LI(a0), b: LI(dy[i])}),
+      hint: mt('h_borrowq', {a: LI(a0), b: LI(dy[i])}), fx: need ? {b: i} : null});
+    if (need){ top[i] += 10; top[i + 1] -= 1; lent[i + 1] = true; }
+    const t = top[i], b = dy[i], r = t - b, wasLent = lent[i];
+    steps.push(num(mt('p_colsub', {c: ch}), `${t} ${MINUS} ${b} = ?`, r, {colI: i,
+      hint: need ? mt('h_borrowcalc', {a: LI(t), b: LI(b)}) : mt('h_col', {e: LI(`${t} ${MINUS} ${b}`)}),
+      wrong: v => (wasLent && v === t + 1 - b) ? mt('f_forgotborrow', {a: LI(t + 1), b: LI(t)}) : (need && v === b - (t - 10)) ? mt('f_reversed') : Math.abs(v - r) === 1 ? mt('f_near') : null,
+      fx: {w: [i, r]}}));
+  }
+  return {e: ex(x, '-', y), a: x - y, op: '-', x, y, col: {op: '-', n, dx, dy}, steps};
+}
+// ---------- level generators: (R, k, guided) => problem
+const G = {
+  m1(R, k, g){
+    if (g){ const x = RI(R, 6, 9), y = RI(R, 11 - x, 9), r = 10 - x, rest = y - r;
+      return {e: ex(x, '+', y), a: x + y, op: '+', x, y, deco: `= ${x} + ${r} + ${rest}`, steps: [
+        num(mt('p_make10'), `${x} + ? = 10`, r, {hint: mt('h_make10', {a: LI(x)}), wrong: v => Math.abs(v - r) === 1 ? mt('f_near') : null}),
+        num(mt('p_addrest'), `10 + ${rest} = ?`, x + y, {hint: mt('h_col', {e: LI('10 + ' + rest)})})]}; }
+    const x = RI(R, 3, 14), y = RI(R, 2, Math.min(9, 20 - x)); return direct('+', x, y);
+  },
+  m2(R, k, g){
+    const tx_ = RI(R, 1, 7), ox = RI(R, 0, 8), ty = RI(R, 1, 8 - tx_), oy = RI(R, 1, 9 - ox), x = tx_ * 10 + ox, y = ty * 10 + oy;
+    if (!g) return direct('+', x, y);
+    return {e: ex(x, '+', y), a: x + y, op: '+', x, y, deco: `= ${x} + ${ty * 10} + ${oy}`, steps: [
+      num(mt('p_addtens'), `${x} + ${ty * 10} = ?`, x + ty * 10, {hint: mt('h_tensfirst', {e: LI(`${tx_ * 10} + ${ty * 10} = ${(tx_ + ty) * 10}`)}), wrong: wrongCommon('+', x, ty * 10, x + ty * 10)}),
+      num(mt('p_addones'), `${x + ty * 10} + ${oy} = ?`, x + y, {hint: mt('h_col', {e: LI(`${ox} + ${oy}`)}), wrong: wrongCommon('+', x + ty * 10, oy, x + y)})]};
+  },
+  m3(R, k, g){
+    const ox = RI(R, 2, 9), oy = RI(R, Math.max(1, 10 - ox), 9), tx_ = RI(R, 1, 7), ty = RI(R, 1, 8 - tx_), x = tx_ * 10 + ox, y = ty * 10 + oy;
+    return g ? colAdd(x, y, 2) : direct('+', x, y);
+  },
+  m4(R, k, g){
+    let x, y, t = 0;
+    do { x = RI(R, 101, 789); y = RI(R, 101, 999 - x); t++; } while (t < 50 && (y < 100 || (x % 10 + y % 10 < 10 && Math.floor(x / 10) % 10 + Math.floor(y / 10) % 10 < 10)));
+    return g ? colAdd(x, y, 3) : direct('+', x, y);
+  },
+  m5(R, k, g){
+    if (g){ const x = RI(R, 11, 17), r = x - 10, y = RI(R, r + 1, 9), rest = y - r;
+      return {e: ex(x, '-', y), a: x - y, op: '-', x, y, deco: `= ${x} ${MINUS} ${r} ${MINUS} ${rest}`, steps: [
+        num(mt('p_down10'), `${x} ${MINUS} ? = 10`, r, {hint: mt('h_down10', {a: LI(x)})}),
+        num(mt('p_subrest'), `10 ${MINUS} ${rest} = ?`, x - y, {hint: mt('h_col', {e: LI('10 ' + MINUS + ' ' + rest)}), wrong: wrongCommon('-', 10, rest, x - y)})]}; }
+    const x = RI(R, 6, 20), y = RI(R, 2, Math.min(9, x - 1)); return direct('-', x, y);
+  },
+  m6(R, k, g){
+    const tx_ = RI(R, 2, 9), ox = RI(R, 1, 9), ty = RI(R, 1, tx_ - 1), oy = RI(R, 1, ox), x = tx_ * 10 + ox, y = ty * 10 + oy;
+    if (!g) return direct('-', x, y);
+    return {e: ex(x, '-', y), a: x - y, op: '-', x, y, deco: `= ${x} ${MINUS} ${ty * 10} ${MINUS} ${oy}`, steps: [
+      num(mt('p_subtens'), `${x} ${MINUS} ${ty * 10} = ?`, x - ty * 10, {hint: mt('h_tensfirst', {e: LI(`${tx_ * 10} ${MINUS} ${ty * 10} = ${(tx_ - ty) * 10}`)}), wrong: wrongCommon('-', x, ty * 10, x - ty * 10)}),
+      num(mt('p_subones'), `${x - ty * 10} ${MINUS} ${oy} = ?`, x - y, {hint: mt('h_col', {e: LI(`${ox} ${MINUS} ${oy}`)}), wrong: wrongCommon('-', x - ty * 10, oy, x - y)})]};
+  },
+  m7(R, k, g){
+    const borrow = !(g && k === 2);                       // one guided problem without borrowing, so "yes" is a real choice
+    let ox, oy; if (borrow){ ox = RI(R, 0, 8); oy = RI(R, ox + 1, 9); } else { ox = RI(R, 3, 9); oy = RI(R, 1, ox); }
+    const tx_ = RI(R, borrow ? 3 : 2, 9), ty = RI(R, 1, tx_ - (borrow ? 1 : 1)), x = tx_ * 10 + ox, y = ty * 10 + oy;
+    return g ? colSub(x, y, 2) : direct('-', x, y);
+  },
+  m8(R, k, g){
+    let x, y, t = 0;
+    const okP = (x, y) => { const a = dig(x, 3), b = dig(y, 3); if (x - y < 10) return false; const bo = a[0] < b[0]; if (bo && a[1] === 0) return false; const t1 = a[1] - (bo ? 1 : 0); const bt = t1 < b[1]; if (a[2] - (bt ? 1 : 0) < b[2]) return false; return bo || bt; };
+    do { x = RI(R, 231, 999); y = RI(R, 102, x - 11); t++; } while (t < 200 && !okP(x, y));
+    return g ? colSub(x, y, 3) : direct('-', x, y);
+  },
+  m9(R, k, g){
+    const t = PICK(R, [2, 5, 10]), m = g ? RI(R, 2, 4) : RI(R, 1, 10), sw = R() < 0.5;
+    const x = sw ? t : m, y = sw ? m : t;                  // "m times t" written either way round
+    if (!g){ const p = direct('x', x, y); p.vis = {r: m, c: t, when: 'hint'}; return p; }
+    const steps = []; let acc = t;
+    for (let i = 2; i <= m; i++){ steps.push(num(mt('p_skip', {n: LI(t)}), `${acc} + ${t} = ?`, acc + t, {hint: mt('h_skip', {a: LI(acc), b: LI(t)})})); acc += t; }
+    return {e: ex(x, 'x', y), a: x * y, op: 'x', x, y, deco: '= ' + Array(m).fill(t).join(' + '), vis: {r: m, c: t, when: 'always'}, steps};
+  },
+  m10(R, k, g){
+    const t = PICK(R, [3, 4, 6]), b = RI(R, g ? 3 : 1, 10), a = t * b;
+    if (!g){ const p = R() < 0.5 ? direct('x', t, b) : direct('x', b, t); p.vis = {r: t, c: b, when: 'hint'}; return p; }
+    const e = ex(t, 'x', b);
+    if (t === 4) return {e, a, op: 'x', x: t, y: b, deco: `= 2 × ${b} + 2 × ${b}`, steps: [num(mt('p_double'), `2 × ${b} = ?`, 2 * b, {hint: mt('h_mulrep', {e: LI(`${b} + ${b}`)})}), num(mt('p_dbl2'), `${2 * b} + ${2 * b} = ?`, a, {wrong: wrongCommon('+', 2 * b, 2 * b, a)})]};
+    if (t === 3) return {e, a, op: 'x', x: t, y: b, deco: `= 2 × ${b} + ${b}`, steps: [num(mt('p_double'), `2 × ${b} = ?`, 2 * b, {hint: mt('h_mulrep', {e: LI(`${b} + ${b}`)})}), num(mt('p_plusone', {n: LI(b)}), `${2 * b} + ${b} = ?`, a, {wrong: wrongCommon('+', 2 * b, b, a)})]};
+    return {e, a, op: 'x', x: t, y: b, deco: `= 5 × ${b} + ${b}`, steps: [num(mt('p_five'), `5 × ${b} = ?`, 5 * b, {hint: mt('h_mulrep', {e: LI(Array(5).fill(b).join(' + '))})}), num(mt('p_plusone', {n: LI(b)}), `${5 * b} + ${b} = ?`, a, {wrong: wrongCommon('+', 5 * b, b, a)})]};
+  },
+  m11(R, k, g){
+    if (!g){ const x = RI(R, 2, 10), y = PICK(R, [3, 4, 6, 7, 7, 8, 8, 9, 9, 6]); return R() < 0.5 ? direct('x', x, y) : direct('x', y, x); }
+    const t = PICK(R, [7, 8, 9]), b = RI(R, 3, 9), a = t * b, e = ex(t, 'x', b);
+    if (t === 9) return {e, a, op: 'x', x: t, y: b, deco: `= 10 × ${b} ${MINUS} ${b}`, steps: [num(mt('p_ten'), `10 × ${b} = ?`, 10 * b, {hint: mt('h_mulrep', {e: LI(`10 × ${b} = ${b}0`)})}), num(mt('p_minusone', {n: LI(b)}), `${10 * b} ${MINUS} ${b} = ?`, a, {hint: decompHint('-', 10 * b, b), wrong: wrongCommon('-', 10 * b, b, a)})]};
+    const r = t - 5;
+    return {e, a, op: 'x', x: t, y: b, deco: `= 5 × ${b} + ${r} × ${b}`, steps: [num(mt('p_five'), `5 × ${b} = ?`, 5 * b, {hint: mt('h_mulrep', {e: LI(Array(5).fill(b).join(' + '))})}), num(mt('p_rest'), `${r} × ${b} = ?`, r * b, {hint: mt('h_mulrep', {e: LI(Array(r).fill(b).join(' + '))})}), num(mt('p_join'), `${5 * b} + ${r * b} = ?`, a, {hint: decompHint('+', 5 * b, r * b), wrong: wrongCommon('+', 5 * b, r * b, a)})]};
+  },
+  m12(R, k, g){
+    const d = PICK(R, [2, 5, 10]), q = RI(R, 2, 10), x = d * q;
+    if (!g){ const p = direct(':', x, d); p.vis = {g: d, k: q, when: 'after'}; return p; }
+    return {e: ex(x, ':', d), a: q, op: ':', x, y: d, vis: {g: d, k: q, when: 'after'}, steps: [num(mt('p_thinkmul'), `${d} × ? = ${x}`, q, {hint: mt('h_div', {d: LI(d), e: LI(`${d} × 1 = ${d}, ${d} × 2 = ${2 * d}, …`)}), wrong: v => v === x - d ? mt('f_addnotmul') : Math.abs(v - q) === 1 ? mt('f_near') : null})]};
+  },
+  m13(R, k, g){
+    const d = RI(R, 3, 10), q = RI(R, 2, 10), x = d * q;
+    if (!g) return direct(':', x, d);
+    return {e: ex(x, ':', d), a: q, op: ':', x, y: d, steps: [num(mt('p_thinkmul'), `${d} × ? = ${x}`, q, {hint: mt('h_div', {d: LI(d), e: LI(`${d} × 5 = ${5 * d}`)}), wrong: v => Math.abs(v - q) === 1 ? mt('f_near') : null})]};
+  },
+};
+// ---------- levels & tracks
+const LV = [
+  {id: 'm1', tr: 'add', n: 8, g: 4, ex: '8 + 5'}, {id: 'm2', tr: 'add', n: 8, g: 4, ex: '47 + 32'}, {id: 'm3', tr: 'add', n: 6, g: 4, ex: '47 + 35'}, {id: 'm4', tr: 'add', n: 6, g: 4, ex: '368 + 254'},
+  {id: 'm5', tr: 'sub', n: 8, g: 4, ex: '13 ' + MINUS + ' 5'}, {id: 'm6', tr: 'sub', n: 8, g: 4, ex: '78 ' + MINUS + ' 35'}, {id: 'm7', tr: 'sub', n: 6, g: 4, ex: '52 ' + MINUS + ' 27'}, {id: 'm8', tr: 'sub', n: 6, g: 4, ex: '645 ' + MINUS + ' 278'},
+  {id: 'm9', tr: 'mul', n: 8, g: 3, ex: '3 × 5'}, {id: 'm10', tr: 'mul', n: 8, g: 4, ex: '4 × 7'}, {id: 'm11', tr: 'mul', n: 8, g: 3, ex: '8 × 7'},
+  {id: 'm12', tr: 'div', n: 8, g: 3, ex: '15 : 5'}, {id: 'm13', tr: 'div', n: 8, g: 3, ex: '72 : 8'},
+];
+const TR = [{id: 'add', emoji: '➕'}, {id: 'sub', emoji: '➖'}, {id: 'mul', emoji: '✖️'}, {id: 'div', emoji: '➗'}];
+const INFO_E = {
+  m1: {e1: XE('8 + 5 = ?'), e2: XE('8 + 2 = 10'), e3: XE('10 + 3 = 13')},
+  m2: {e1: XE('47 + 32 = ?'), e2: XE('47 + 30 = 77'), e3: XE('77 + 2 = 79')},
+  m3: {e1: XE('47 + 35'), e2: XE('7 + 5 = 12'), e3: XE('4 + 3 + 1 = 8')},
+  m4: {e1: XE('368 + 254 = 622')},
+  m5: {e1: XE(`13 ${MINUS} 5 = ?`), e2: XE(`13 ${MINUS} 3 = 10`), e3: XE(`10 ${MINUS} 2 = 8`)},
+  m6: {e1: XE(`78 ${MINUS} 35 = ?`), e2: XE(`78 ${MINUS} 30 = 48`), e3: XE(`48 ${MINUS} 5 = 43`)},
+  m7: {e1: XE(`52 ${MINUS} 27 = ?`), e2: XE(`12 ${MINUS} 7 = 5`), e3: XE(`4 ${MINUS} 2 = 2`), e4: XE('25 + 27 = 52')},
+  m8: {e1: XE(`645 ${MINUS} 278 = 367`)},
+  m9: {e1: XE('3 × 5 = 5 + 5 + 5 = 15'), e2: XE('3 × 5 = 5 × 3'), e3: XE('7 × 10 = 70')},
+  m10: {e1: XE('4 × 7 = 14 + 14 = 28'), e2: XE('3 × 7 = 14 + 7 = 21'), e3: XE('6 × 7 = 35 + 7 = 42')},
+  m11: {e1: XE(`9 × 6 = 60 ${MINUS} 6 = 54`), e2: XE('8 × 7 = 35 + 21 = 56'), e3: XE('7 × 8 = 8 × 7')},
+  m12: {e1: XE('15 : 5 = 3'), e2: XE('5 × 3 = 15')},
+  m13: {e1: XE('72 : 8 = ?'), e2: XE('8 × 9 = 72'), e3: XE('72 : 8 = 9')},
+};
+const lvInfo = id => MI(id + '_h', INFO_E[id]);
+// ---------- state
+const P = () => { const o = S.math = S.math || {}; o.lv = o.lv || {}; return o; };
+P();
+const lst = id => P().lv[id] || null;
+const isDone = id => !!(lst(id) && lst(id).doneAt);
+function lvOpen(L){
+  if (S.settings.unlockMath) return true;
+  const tl = LV.filter(x => x.tr === L.tr), i = tl.indexOf(L);
+  if (i > 0) return isDone(tl[i - 1].id);
+  return L.tr === 'div' ? isDone('m9') : true;
+}
+const nDone = () => LV.filter(L => isDone(L.id)).length;
+// ---------- ink (Binny's Lab boards, Hebrew labels)
+const INK = 'ronitGifted.ink.v1', IW = 1000;
+const ICOL = [['ink', '#1f2633'], ['blue', '#2f6fde'], ['red', '#d6333b'], ['green', '#169b5a']], ISZ = {S: 2.2, M: 4, L: 7};
+let penSeenAt = 0; const penRecently = () => Date.now() - penSeenAt < 60000;
+const IStore = {
+  load(){ try { return JSON.parse(localStorage.getItem(INK) || '{}'); } catch(e){ return {}; } },
+  get(k){ const d = this.load(); return d[k] ? d[k].s : null; },
+  set(k, s){ const d = this.load(); if (!s || !s.length) delete d[k]; else d[k] = {t: Date.now(), s};
+    for (let i = 0; i < 40; i++){ try { localStorage.setItem(INK, JSON.stringify(d)); return true; } catch(e){ const ks = Object.keys(d).filter(x => x !== k).sort((a, b) => d[a].t - d[b].t); if (!ks.length) return false; delete d[ks[0]]; } } return false; },
+  clearPrefix(p){ const d = this.load(); Object.keys(d).forEach(k => { if (k.indexOf(p) === 0) delete d[k]; }); try { localStorage.setItem(INK, JSON.stringify(d)); } catch(e){} },
+};
+function drawStroke(ctx, st, scale){
+  const p = st.p; if (!p || p.length < 3) return;
+  ctx.strokeStyle = st.c; ctx.fillStyle = st.c; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const wAt = i => Math.max(0.6, st.w * (st.pen ? 0.35 + 1.3 * (p[i + 2] / 100) : 1)) * scale;
+  if (p.length === 3){ ctx.beginPath(); ctx.arc(p[0] * scale, p[1] * scale, wAt(0) / 2, 0, Math.PI * 2); ctx.fill(); return; }
+  let px = p[0], py = p[1];
+  for (let i = 3; i < p.length; i += 3){ const x = p[i], y = p[i + 1], mx = (px + x) / 2, my = (py + y) / 2; ctx.beginPath(); ctx.lineWidth = wAt(i);
+    if (i === 3){ ctx.moveTo(p[0] * scale, p[1] * scale); ctx.lineTo(mx * scale, my * scale); } else { const pmx = (p[i - 6] + px) / 2, pmy = (p[i - 5] + py) / 2; ctx.moveTo(pmx * scale, pmy * scale); ctx.quadraticCurveTo(px * scale, py * scale, mx * scale, my * scale); }
+    ctx.stroke(); px = x; py = y; }
+  ctx.beginPath(); ctx.lineWidth = wAt(p.length - 3); ctx.moveTo(((p[p.length - 6] + px) / 2) * scale, ((p[p.length - 5] + py) / 2) * scale); ctx.lineTo(px * scale, py * scale); ctx.stroke();
+}
+function Board(host, opt){
+  this.opt = opt || {}; this.key = opt.key; this.strokes = IStore.get(this.key) || []; this.tool = 'pen'; this.color = 'ink'; this.size = 'M';
+  host.innerHTML = `<div class="mz-board ${opt.full ? 'full' : ''}"><div class="mz-btools" role="toolbar" aria-label="${H(mt('b_board'))}">
+    <button class="mz-bt on" data-tool="pen" aria-label="${H(mt('wb_pen'))}">✏️<span>${MTX('wb_pen')}</span></button><button class="mz-bt" data-tool="eraser" aria-label="${H(mt('wb_eraser'))}">🧽<span>${MTX('wb_eraser')}</span></button>
+    <span class="mz-bsep"></span>${ICOL.map(([n, c]) => `<button class="mz-sw ${n === 'ink' ? 'on' : ''}" data-color="${n}" style="--c:${c}" aria-label="${n}"></button>`).join('')}
+    <span class="mz-bsep"></span>${Object.keys(ISZ).map(k => `<button class="mz-bt sz ${k === 'M' ? 'on' : ''}" data-size="${k}" aria-label="${k}">${k}</button>`).join('')}
+    <span class="mz-bsep"></span><button class="mz-bt" data-act="undo" aria-label="${H(mt('wb_undo'))}">↶<span>${MTX('wb_undo')}</span></button><button class="mz-bt" data-act="clear" aria-label="${H(mt('wb_clear'))}">🗑<span>${MTX('wb_clear')}</span></button></div>
+    <canvas class="mz-bcanvas" aria-label="${H(mt('b_board'))}" style="height:${opt.full ? '100%' : (opt.height || 260) + 'px'}"></canvas><div class="small muted mz-bhint">${MTX('wb_hint')}</div></div>`;
+  this.el = host.firstElementChild; this.cv = this.el.querySelector('canvas'); this.ctx = this.cv.getContext('2d');
+  this.el.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => this.setTool(b.dataset.tool));
+  this.el.querySelectorAll('[data-color]').forEach(b => b.onclick = () => { this.color = b.dataset.color; this.setTool('pen'); this.el.querySelectorAll('[data-color]').forEach(x => x.classList.toggle('on', x === b)); });
+  this.el.querySelectorAll('[data-size]').forEach(b => b.onclick = () => { this.size = b.dataset.size; this.el.querySelectorAll('[data-size]').forEach(x => x.classList.toggle('on', x === b)); });
+  this.el.querySelector('[data-act=undo]').onclick = () => this.undo();
+  this.el.querySelector('[data-act=clear]').onclick = () => this.clear();
+  this.bind(); this.ro = new ResizeObserver(() => this.redraw()); this.ro.observe(this.cv); this.redraw();
+}
+Board.prototype.setTool = function(t){ this.tool = t; this.el.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t)); };
+Board.prototype.redraw = function(){ const r = this.cv.getBoundingClientRect(); if (!r.width) return; this.cssW = r.width; const dpr = window.devicePixelRatio || 1;
+  this.cv.width = Math.round(r.width * dpr); this.cv.height = Math.round(r.height * dpr); const ctx = this.ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, this.cv.width, this.cv.height);
+  const sc = (r.width / IW) * dpr; this.strokes.forEach(s => drawStroke(ctx, s, sc)); };
+Board.prototype.save = function(){ IStore.set(this.key, this.strokes); };
+Board.prototype.undo = function(){ if (!this.strokes.length) return; const s = this.strokes.pop(); if (s.erased){ this.strokes.push(...s.erased); } this.redraw(); this.save(); };
+Board.prototype.clear = function(){ if (!this.strokes.length) return; this.strokes = []; this.redraw(); this.save(); };
+Board.prototype.bind = function(){
+  const cv = this.cv; let cur = null, active = null, erasedNow = [];
+  const toL = e => { const r = cv.getBoundingClientRect(), k = IW / r.width; return [Math.round((e.clientX - r.left) * k * 10) / 10, Math.round((e.clientY - r.top) * k * 10) / 10, Math.round((e.pointerType === 'pen' ? (e.pressure || 0.5) : 0.5) * 100)]; };
+  const eraseAt = (x, y) => { const R = 14 * (IW / (this.cssW || IW)) + 6, hit = []; this.strokes = this.strokes.filter(s => { for (let i = 0; i < s.p.length; i += 3) if (Math.hypot(s.p[i] - x, s.p[i + 1] - y) < R + s.w){ hit.push(s); return false; } return true; }); return hit; };
+  cv.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'pen') penSeenAt = Date.now(); else if (e.pointerType === 'touch' && penRecently()) return; // palm rejection for 60 s after Apple Pencil
+    if (active != null) return; e.preventDefault(); active = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch(x){}
+    const pt = toL(e);
+    if (this.tool === 'eraser' || e.button === 5){ erasedNow = eraseAt(pt[0], pt[1]); cur = {eraser: true}; if (erasedNow.length) this.redraw(); return; }
+    cur = {c: ICOL.find(c => c[0] === this.color)[1], w: ISZ[this.size] * (IW / Math.max(320, this.cssW || IW)) * 1.6, pen: e.pointerType === 'pen' ? 1 : 0, p: pt.slice()};
+    this.strokes.push(cur); this.redraw();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (e.pointerId !== active || !cur) return; e.preventDefault();
+    const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+    if (cur.eraser){ let ch = false; evs.forEach(ev => { const pt = toL(ev), h = eraseAt(pt[0], pt[1]); if (h.length){ erasedNow.push(...h); ch = true; } }); if (ch) this.redraw(); return; }
+    if (e.pointerType === 'pen') penSeenAt = Date.now();
+    const sc = (this.cssW / IW) * (window.devicePixelRatio || 1), n0 = cur.p.length;
+    evs.forEach(ev => { const pt = toL(ev), n = cur.p.length; if (Math.hypot(pt[0] - cur.p[n - 3], pt[1] - cur.p[n - 2]) >= 0.8) cur.p.push(...pt); });
+    if (cur.p.length > n0) drawStroke(this.ctx, {c: cur.c, w: cur.w, pen: cur.pen, p: cur.p.slice(Math.max(0, n0 - 6))}, sc);
+  });
+  const end = e => { if (e.pointerId !== active) return; active = null;
+    if (cur && cur.eraser){ if (erasedNow.length) this.strokes.push({c: 'transparent', w: 0, p: [], erased: erasedNow}); erasedNow = []; cur = null; this.redraw(); this.save(); return; }
+    if (cur){ cur = null; this.redraw(); this.save(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('lostpointercapture', end);
+  cv.addEventListener('touchstart', e => e.preventDefault(), {passive: false}); cv.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+};
+Board.prototype.destroy = function(){ try { this.ro.disconnect(); } catch(e){} };
+let board = null, fullBoard = null;
+// ---------- run (a session of n problems)
+const LVN = id => LV.find(x => x.id === id);
+function newRun(id){ const r = {id, seed: (Date.now() % 2147483647) ^ Math.floor(Math.random() * 1e6), k: 0, si: 0, miss: {}, ok: 0}; P().run = r; save(); return r; }
+function problems(r){ if (V.pcache && V.pcache.seed === r.seed && V.pcache.id === r.id) return V.pcache.list;
+  const list = buildList(r.id, r.seed); V.pcache = {seed: r.seed, id: r.id, list}; return list; }
+function buildList(id, seed){ const L = LVN(id), R = rng(seed), list = [], seen = new Set();
+  for (let k = 0; k < L.n; k++){ let p, t = 0; do { p = G[id](R, k, k < L.g); t++; } while (t < 40 && seen.has(p.e)); seen.add(p.e); list.push(p); }
+  return list; }
+const run = () => P().run;
+const inkKey = r => `m:${r.id}:${r.seed}:${r.k}`;
+// ---------- rendering helpers
+function colHTML(p, si, cur){
+  const c = p.col, n = c.n, res = [], carry = [], top = c.dx.slice(), cross = [];
+  p.steps.slice(0, si).forEach(s => { const f = s.fx; if (!f) return; if (f.w) res[f.w[0]] = f.w[1]; if (f.c != null) carry[f.c] = 1; if (f.b != null){ const i = f.b; cross[i + 1] = cross[i + 1] || top[i + 1]; top[i + 1] -= 1; top[i] += 10; cross[i] = cross[i] || (top[i] - 10); } });
+  const cell = (i, inner, cls) => `<div class="mz-cc ${cls || ''} ${i === cur ? 'cur' : ''}">${inner}</div>`;
+  const idx = []; for (let i = n - 1; i >= 0; i--) idx.push(i);
+  const e0 = cls => `<div class="mz-cc ${cls || ''}"></div>`;
+  const hdr = e0('h') + idx.map(i => cell(i, `<span class="mz-ch">${MTX('col_' + COLN[i])}</span>`, 'h')).join('');
+  const crow = e0('c') + idx.map(i => cell(i, carry[i] ? '<span class="mz-carry">1</span>' : (cross[i] != null ? `<span class="mz-new">${top[i]}</span>` : ''), 'c')).join('');
+  const trow = e0() + idx.map(i => cell(i, cross[i] != null ? `<s>${cross[i]}</s>` : String(c.dx[i]))).join('');
+  const brow = `<div class="mz-cc mz-op">${OPS[c.op]}</div>` + idx.map(i => cell(i, String(c.dy[i]))).join('');
+  const rrow = e0() + idx.map(i => cell(i, res[i] != null ? `<b>${res[i]}</b>` : '', 'r')).join('');
+  return `<div class="mz-col" dir="ltr" style="--n:${n}"><div class="mz-cgrid">${hdr}${crow}${trow}${brow}<div class="mz-line"></div>${rrow}</div></div>`;
+}
+function visHTML(v){
+  if (v.r){ const dots = []; for (let i = 0; i < v.r; i++) dots.push(`<div class="mz-arow">${'<i></i>'.repeat(v.c)}</div>`); return `<div class="mz-vis mz-arr" dir="ltr" aria-label="${v.r} × ${v.c}">${dots.join('')}<div class="small muted">${v.r} × ${v.c}</div></div>`; }
+  const gs = []; for (let i = 0; i < v.g; i++) gs.push(`<div class="mz-grp">${'<i></i>'.repeat(v.k)}</div>`); return `<div class="mz-vis mz-grps" dir="ltr">${gs.join('')}</div>`;
+}
+const starsHTML = n => `<span class="mz-stars">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</span>`;
+const bigE = s => `<bdi dir="ltr" class="mz-x">${esc(s)}</bdi>`;
+// ---------- map
+function mapView(){
+  const tracks = TR.map(T => {
+    const cards = LV.filter(L => L.tr === T.id).map(L => { const i = LV.indexOf(L), open = lvOpen(L), st = lst(L.id), done = isDone(L.id), r = run(), prog = r && r.id === L.id && (r.k > 0 || r.si > 0);
+      const badge = !open ? `<span class="badge b-new">🔒 ${MTX(L.tr === 'div' && L.id === 'm12' ? 'lv_lockdiv' : 'lv_locked')}</span>` : done ? `<span class="badge b-done">✓ ${MTX('lv_done')}</span>` : prog ? `<span class="badge b-prog">${MTX('lv_prog')}</span>` : `<span class="badge b-new">${MTX('lv_new')}</span>`;
+      return `<div class="card tcard mz-card mz-${T.id} ${open ? (done ? 'done' : 'new') : 'locked'}">${open ? `<button class="open" data-a="math:open" data-k="${L.id}" aria-label="${H(mt(L.id + '_t'))}"></button>` : ''}
+        <div class="mz-num">${i + 1}</div><div class="mz-ct">${MTX(L.id + '_t')}</div><div class="muted small">${MTX(L.id + '_s')}</div><div class="mz-cex">${bigE(L.ex + ' = ?')}</div><div class="row" style="gap:8px">${badge}${st && st.stars ? starsHTML(st.stars) : ''}</div></div>`; }).join('');
+    return `<h2 class="mz-trh mz-${T.id}">${T.emoji} ${MTX('tr_' + T.id)}</h2><div class="mz-grid">${cards}</div>`; }).join('');
+  return `<div class="wrap mz mz-map" dir="rtl"><div class="top"><button class="btn sm" data-a="root">→ ${MTX('b_home')}</button><div class="part">🧮 ${MTX('zone_title')} · Math Zone</div></div>
+   <div class="card lhero mz-hero">${OWL}<div style="flex:1;min-width:0"><h1 style="margin:0">${MTX('zone_title')} 🧮 ${infoBtnHTML('mz-zone', 'איך זה עובד?', MI('zone_info'))}</h1><div class="muted">${MTX('zone_blurb')}</div><div class="small muted" style="margin-top:6px">${MTX('zone_done', {n: LI(nDone()), t: LI(LV.length)})}</div></div><button class="sayb" id="csay" data-a="math:sayzone" aria-label="להקשיב">🔊</button></div>
+   ${tracks}</div>`;
+}
+// ---------- level view
+function levelView(){
+  if (V.fin) return endView(LVN(V.id));
+  const r = run(); if (!r || r.id !== V.id) newRun(V.id);
+  return levelBody(run(), LVN(V.id));
+}
+function levelBody(r, L){
+  const ps = problems(r), p = ps[r.k], s = p.steps[r.si], solved = r.si >= p.steps.length, guided = !p.direct;
+  const dots = ps.map((q, k) => `<i class="${k < r.k ? (r.miss[k] ? 'm' : 'd') : ''} ${k === r.k ? 'c' : ''}"></i>`).join('');
+  const done = p.steps.slice(0, Math.min(r.si, p.steps.length)).filter(x => x.k === 'num' && !p.direct).map(x => `<div class="mz-dl">✓ ${bigE(x.e.replace('?', x.a))}</div>`).join('');
+  const showVis = p.vis && (p.vis.when === 'always' || (p.vis.when === 'hint' && V.tries > 0) || solved);
+  let cur = '', act = '';
+  const w = V.w;
+  const fb = w ? `<div class="fb show ${w.ok ? 'good' : w.rev ? 'rev' : 'bad'} mz-fb" role="status"><div class="big">${w.ok ? '✓ ' : w.rev ? '' : '✖ '}${H(w.t)}</div>${w.h ? `<div class="mz-hint">💡 ${H(w.h)}</div>` : ''}</div>` : '';
+  if (solved){
+    cur = `<div class="mz-solved">🎉 ${bigE(p.e + ' = ' + p.a)}</div>`;
+    act = `<div class="mz-acts"><button class="btn primary glow" data-a="math:next" id="mznext">${MTX('b_next')} ←</button></div>`;
+  } else if (w && w.rev){
+    cur = `<div class="mz-pre">${H(s.pre)}</div>` + (s.k === 'num' ? `<div class="mz-step">${bigE(s.e.replace('?', s.a))}</div>` : '');
+    act = `<div class="mz-acts"><button class="btn primary glow" data-a="math:gotit" id="mznext">${MTX('b_gotit')} ←</button></div>`;
+  } else if (s.k === 'yn'){
+    cur = `<div class="mz-pre">${H(s.pre)}</div>`;
+    act = `<div class="mz-yn"><button class="btn green" data-a="math:yn" data-k="1">👍 ${MTX('yn_yes')}</button><button class="btn" data-a="math:yn" data-k="0">✋ ${MTX('yn_no')}</button></div>`;
+  } else {
+    const parts = s.e.split('?');
+    cur = `<div class="mz-pre">${H(s.pre)}</div><div class="mz-step" dir="ltr"><bdi dir="ltr" class="mz-x">${esc(parts[0])}<span class="mz-box ${V.inp ? '' : 'empty'}" id="mzbox">${esc(V.inp || '?')}</span>${esc(parts[1] || '')}</bdi></div>`;
+    act = `<div class="mz-keys" dir="ltr">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button class="mz-key" data-a="math:key" data-k="${d}">${d}</button>`).join('')}<button class="mz-key del" data-a="math:key" data-k="del" aria-label="מחיקה">⌫</button><button class="mz-key" data-a="math:key" data-k="0">0</button><button class="mz-key ok" data-a="math:check" aria-label="${H(mt('b_check'))}">✓</button></div>`;
+  }
+  const head = `<div class="mz-tag ${guided ? 'g' : 'a'}">${guided ? '🤝 ' + MTX('p_guided') : '⭐ ' + MTX('p_alone')}</div><div class="mz-expr">${bigE(p.e + ' = ' + (solved ? p.a : '?'))}</div>${p.deco && guided ? `<div class="mz-deco">${bigE(p.deco)}</div>` : ''}`;
+  const colP = p.col ? colHTML(p, r.si, solved ? -1 : s.colI) : '';
+  const boardOn = S.settings.mathBoard !== false;
+  return `<div class="wrap mz mz-level" dir="rtl"><div class="top"><button class="btn sm" data-a="math">→ ${MTX('b_back')}</button><div class="mz-prog"><span class="small muted">${MTX('prob_of', {a: LI(r.k + 1), b: LI(ps.length)})}</span><div class="ldots">${dots}</div><button class="sayb mz-say" id="csay" data-a="math:say" aria-label="להקשיב">🔊</button></div><div class="part">${TR.find(t => t.id === L.tr).emoji} ${MTX(L.id + '_t')} ${infoBtnHTML('mz-' + L.id, 'איך פותרים?', lvInfo(L.id))}</div></div>
+   <div class="mz-lay ${boardOn ? '' : 'noboard'}"><div class="mz-main"><div class="card mz-prob">${head}${colP}${showVis ? visHTML(p.vis) : ''}${done ? `<div class="mz-done">${done}</div>` : ''}${cur}${fb}</div>${act}</div>
+    <div class="mz-side"><div class="card mz-wb"><div class="mz-wbh"><b>✍️ ${MTX('b_board')}</b><span style="flex:1"></span>${boardOn ? `<button class="btn sm" data-a="math:full">⛶ ${MTX('b_full')}</button>` : ''}<button class="btn sm" data-a="math:wbtoggle">${boardOn ? MTX('b_hide') : MTX('b_show')}</button></div>${boardOn ? '<div id="mzwb"></div>' : ''}</div></div></div></div>`;
+}
+function endView(L){
+  const st = lst(L.id) || {}, r = V.fin, nx = LV.filter(x => x.tr === L.tr)[LV.filter(x => x.tr === L.tr).indexOf(L) + 1];
+  return `<div class="wrap center mz" dir="rtl"><div class="card"><div class="stars">${starsHTML(r.stars)}</div>${OWL}<h1>${MTX('end_t')}</h1><p class="big">${MTX('end_s', {t: mt(L.id + '_t')})}</p><p>${MTX('end_score', {a: LI(r.ok), b: LI(r.n)})}</p>${nx && lvOpen(nx) ? `<p class="small muted">${MTX('end_next')}</p>` : ''}
+   <div class="row" style="justify-content:center">${nx ? `<button class="btn primary" data-a="math:open" data-k="${nx.id}">${MTX('b_nextlv')}: ${MTX(nx.id + '_t')} ←</button>` : ''}<button class="btn" data-a="math:again" data-k="${L.id}">🔁 ${MTX('b_again')}</button><button class="btn" data-a="math">${MTX('b_back')}</button></div></div></div>`;
+}
+// ---------- actions
+function openLevel(id){ const r = run(); if (!(r && r.id === id)) newRun(id); V = {name: 'mlevel', id}; V.inp = ''; V.tries = 0; V.w = null; V.intro = true; render(); window.scrollTo(0, 0); }
+function check(v){
+  const r = run(), p = problems(r)[r.k], s = p.steps[r.si];
+  const ok = s.k === 'yn' ? v === s.ans : v === s.a;
+  if (ok){
+    r.si++; V.inp = ''; V.tries = 0;
+    const last = r.si >= p.steps.length;
+    if (last){ if (!r.miss[r.k]) r.ok++; V.w = {ok: true, t: s.ok || mt('f_ok')}; save(); auUnlock(); speakFx('ok'); }
+    else { V.w = {ok: true, t: s.ok || mt('f_ok')}; save(); }
+    V.silent = true; return render();
+  }
+  V.tries = (V.tries || 0) + 1; r.miss[r.k] = true; save(); V.inp = '';
+  if (V.tries >= 2) V.w = {rev: true, t: s.k === 'yn' ? s.bad : mt('f_reveal', {n: LI(s.a)}), h: ''};
+  else { const spec = s.k === 'yn' ? s.bad : ((s.wrong && s.wrong(v)) || mt('f_notyet')); V.w = {ok: false, t: spec, h: s.hint || ''}; auUnlock(); speakFx('no'); }
+  V.silent = true; render();
+}
+function gotit(){ const r = run(), p = problems(r)[r.k]; r.si++; V.tries = 0; V.inp = ''; V.w = null; save(); V.silent = true; render(); }
+function nextProblem(){
+  const r = run(), ps = problems(r);
+  if (r.k + 1 < ps.length){ r.k++; r.si = 0; V.w = null; V.tries = 0; V.inp = ''; save(); V.silent = true; render(); window.scrollTo(0, 0); return; }
+  const n = ps.length, ratio = r.ok / n, stars = ratio >= 0.85 ? 3 : ratio >= 0.6 ? 2 : 1;
+  const o = P().lv[r.id] = P().lv[r.id] || {}; o.stars = Math.max(o.stars || 0, stars); o.runs = (o.runs || 0) + 1; o.doneAt = o.doneAt || Date.now(); o.last = {ok: r.ok, n, at: Date.now()};
+  V.fin = {ok: r.ok, n, stars}; delete P().run; save(); auUnlock(); speakFx('ok'); V.silent = true; render(); window.scrollTo(0, 0);
+}
+function key(k){
+  const r = run(); if (!r || V.fin) return; const p = problems(r)[r.k], s = p.steps[r.si]; if (!s || s.k !== 'num' || (V.w && V.w.rev)) return;
+  if (k === 'del') V.inp = (V.inp || '').slice(0, -1); else if ((V.inp || '').length < 4) V.inp = (V.inp || '') + k;
+  const b = document.getElementById('mzbox'); if (b){ b.textContent = V.inp || '?'; b.classList.toggle('empty', !V.inp); }
+}
+function openFull(){
+  const r = run(); if (!r) return; closeFull(); if (board){ board.destroy(); board = null; }
+  const p = problems(r)[r.k];
+  const sc = document.createElement('div'); sc.id = 'mzscratch'; sc.className = 'mz-scratch'; sc.dir = 'rtl';
+  sc.innerHTML = `<div class="mz-bar2"><b>✍️ ${MTX('b_board')}</b><span class="mz-ref">${bigE(p.e + ' = ?')}</span><span style="flex:1"></span><button class="btn sm primary" id="mzclose">${MTX('b_done')}</button></div><div class="mz-sbody" id="mzsbody"></div>`;
+  document.body.appendChild(sc); fullBoard = new Board(sc.querySelector('#mzsbody'), {key: inkKey(r), full: true});
+  sc.querySelector('#mzclose').onclick = () => { closeFull(); render(); };
+}
+function closeFull(){ const sc = document.getElementById('mzscratch'); if (fullBoard){ fullBoard.destroy(); fullBoard = null; } if (sc) sc.remove(); }
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
+  const a = el.dataset.a, k = el.dataset.k;
+  if (a === 'math'){ auUnlock(); auStop(); closeFull(); return go({name: 'math'}); }
+  if (a.indexOf('math:') !== 0) return;
+  const op = a.slice(5);
+  if (op === 'open'){ auUnlock(); return openLevel(k); }
+  if (op === 'again'){ auUnlock(); delete P().run; save(); return openLevel(k); }
+  if (op === 'sayzone'){ auUnlock(); return speak(MA.zone_hello, mt('zone_hello')); }
+  if (op === 'say'){ auUnlock(); const r = run(); if (r) speak(MA[r.id + '_i'], mt(r.id + '_i')); return; }
+  if (op === 'key') return key(k);
+  if (op === 'check'){ if (!V.inp) return; return check(+V.inp); }
+  if (op === 'yn') return check(k === '1');
+  if (op === 'gotit') return gotit();
+  if (op === 'next') return nextProblem();
+  if (op === 'full') return openFull();
+  if (op === 'wbtoggle'){ S.settings.mathBoard = S.settings.mathBoard === false; save(); V.silent = true; return render(); }
+  if (op === 'toggleunlock'){ S.settings.unlockMath = !S.settings.unlockMath; save(); return render(); }
+  if (op === 'resettrack'){ const T = TR.find(t => t.id === k); return confirmGate(`לאפס את ההתקדמות ב${mt('tr_' + k).replace(/[\u0591-\u05C7]/g, '')}?`, () => { LV.filter(L => L.tr === k).forEach(L => { delete P().lv[L.id]; IStore.clearPrefix('m:' + L.id + ':'); }); if (P().run && LVN(P().run.id).tr === k) delete P().run; save(); render(); }); }
+  if (op === 'resetall') return confirmGate('לאפס את כל ההתקדמות באזור החשבון (כולל הטיוטות)?', () => { P().lv = {}; delete P().run; try { localStorage.removeItem(INK); } catch(x){} save(); render(); });
+});
+document.addEventListener('keydown', e => {
+  if (V.name !== 'mlevel' || V.fin || document.querySelector('.modal, .gate')) return;
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+  if (/^[0-9]$/.test(e.key)){ e.preventDefault(); return key(e.key); }
+  if (e.key === 'Backspace'){ e.preventDefault(); return key('del'); }
+  if (e.key === 'Enter'){ e.preventDefault(); const nb = document.getElementById('mznext'); if (nb) return nb.click(); if (V.inp) return check(+V.inp); }
+});
+function after(){
+  const sil = V.silent; V.silent = false;
+  if (V.name === 'math'){ if (board){ board.destroy(); board = null; } if (!sil) speak(MA.zone_hello, mt('zone_hello')); return; }
+  if (V.name !== 'mlevel') return;
+  if (board){ board.destroy(); board = null; }
+  const r = run(), host = document.getElementById('mzwb');
+  if (r && host && !V.fin) board = new Board(host, {key: inkKey(r), height: matchMedia('(min-width: 900px) and (orientation: landscape)').matches ? 380 : 240});
+  if (V.intro && r && r.k === 0 && r.si === 0){ V.intro = false; speak(MA[r.id + '_i'], mt(r.id + '_i')); }
+  V.intro = false;
+}
+function parentCard(){
+  const rows = LV.map((L, i) => { const st = lst(L.id); return `<tr><td>${i + 1}</td><td>${MTX(L.id + '_t')}</td><td>${st && st.doneAt ? '✓ ' + starsHTML(st.stars) + (st.last ? ` <span class="small muted">(${st.last.ok}/${st.last.n})</span>` : '') : lvOpen(L) ? 'פתוח' : '🔒'}</td></tr>`; }).join('');
+  return `<div class="card" style="margin-top:14px"><h2>🧮 אזור חשבון (Math Zone)</h2><table><tr><th>#</th><th>שלב</th><th>מצב</th></tr>${rows}</table>
+   <div class="switch"><div>לפתוח את כל השלבים באזור החשבון<div class="small muted">כרגיל כל שלב נפתח אחרי הקודם במסלול; חילוק נפתח אחרי "כפל ב־2, 5, 10".</div></div><button class="btn sm ${S.settings.unlockMath ? 'primary' : ''}" data-a="math:toggleunlock">${S.settings.unlockMath ? 'פועל' : 'כבוי'}</button></div>
+   <div class="row" style="margin-top:10px">${TR.map(T => `<button class="btn sm danger" data-a="math:resettrack" data-k="${T.id}">איפוס ${H(mt('tr_' + T.id).replace(/[\u0591-\u05C7]/g, ''))}</button>`).join('')}<button class="btn sm danger" data-a="math:resetall">איפוס כל אזור החשבון</button></div></div>`;
+}
+const Z = {key: 'math', lkey: 'mlevel', L: LV, mapView, lessonView: levelView, after, parentCard, homeStat: nDone,
+  // test hooks
+  gen: buildList, run, problems, LV, Board};
+ZONES.math = Z;
+})();
+// MATHZONE-END
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 function chessDeepLink(){ const h = (location.hash || '').toLowerCase(), q = (location.search || '').toLowerCase(); if (h.indexOf('#chess') === 0 || /(^|[?&])chess(=|&|$)/.test(q)){ V = {name: 'chess'}; } if (h.indexOf('#space') === 0 || /(^|[?&])space(=|&|$)/.test(q)){ V = {name: 'space'}; } const zd = zoneDeepLink(h, q); if (zd) V = zd; }
 chessDeepLink();
