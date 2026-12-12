@@ -522,7 +522,7 @@ h2.mz-add{color:#166534}h2.mz-sub{color:#9a3412}h2.mz-mul{color:#1e40af}h2.mz-di
 .zone-animals .zhero{background:linear-gradient(135deg,#fefce8,#ecfccb)}
 .ranimals{background:linear-gradient(160deg,#fefce8,#ecfccb);border-color:#bef264}
 .zone-english .zhero{background:linear-gradient(135deg,#eff6ff,#fdf2f8)}
-.rgeo{background:linear-gradient(160deg,#e0f2fe,#f0fdf4);border-color:#7dd3fc;color:inherit}
+.rgeo{cursor:pointer;background:linear-gradient(160deg,#e0f2fe,#f0fdf4);border-color:#7dd3fc;color:inherit}
 .renglish{background:linear-gradient(160deg,#eff6ff,#fdf2f8);border-color:#93c5fd}
 /* root home with 8 zones: 4 columns on wide screens */
 @media (min-width:1000px){.roothome .rgrid{grid-template-columns:repeat(4,1fr)}}
@@ -582,8 +582,8 @@ function mathExpr(expr, slotHTML){ const parts = esc(expr).split('___'); return 
 // ---------- router
 let V = {name:'home'}; let timerH = null;
 function go(v){ if (v.name !== 'lesson' && v.name !== 'clesson' && v.name !== 'cplay' && typeof auStop === 'function') auStop(); if (v.name !== 'cplay' && typeof V !== 'undefined' && V.cpuT) clearTimeout(V.cpuT); V = v; if (timerH){ clearInterval(timerH); timerH = null; } render(); window.scrollTo(0, 0); }
-function render(){ const f = {home: rootHome, prep: home, intro, quiz, finish, review, tips, parent, lessons, lesson, chess: czone, clessons: chessList, clesson, cplay, clevel, cpuzzle, cplevels, space: spaceMap, slesson}[V.name] || zoneRender(V.name); document.getElementById('app').innerHTML = f(); after(); }
-function after(){ if (V.name === 'home') ageStart(); if (V.name === 'quiz') startTimer(); if (V.name === 'lesson') lessonAfter(); if (V.name === 'clesson' || V.name === 'cplay') clessonAfter(); else if (['chess', 'clessons', 'clevel', 'cpuzzle', 'cplevels'].includes(V.name)) trAfter(); else if (V.name === 'space' || V.name === 'slesson') spaceAfter(); else zoneAfter(); }
+function render(){ const f = {home: rootHome, prep: home, intro, quiz, finish, review, tips, parent, lessons, lesson, chess: czone, clessons: chessList, clesson, cplay, clevel, cpuzzle, cplevels, space: spaceMap, slesson, geo: geoView}[V.name] || zoneRender(V.name); document.getElementById('app').innerHTML = f(); after(); }
+function after(){ geoAfter(); if (V.name === 'home') ageStart(); if (V.name === 'quiz') startTimer(); if (V.name === 'lesson') lessonAfter(); if (V.name === 'clesson' || V.name === 'cplay') clessonAfter(); else if (['chess', 'clessons', 'clevel', 'cpuzzle', 'cplevels'].includes(V.name)) trAfter(); else if (V.name === 'space' || V.name === 'slesson') spaceAfter(); else zoneAfter(); }
 // ---------- home
 function nextSuggestion(){
   const dl = daysLeft();
@@ -1559,7 +1559,7 @@ function rootHome(){
     <button class="card rcard rmath" data-a="math"><div class="ric">🧮</div><div class="rt">אזור חשבון</div><div class="ren">Math Zone</div><div class="muted">חיבור, חיסור, כפל וחילוק</div><div class="rstat">🧮 ${ZONES.math.homeStat()}/${ZONES.math.L.length} שלבים</div></button>
     <button class="card rcard ranimals" data-a="animals"><div class="ric">🦁</div><div class="rt">עולם החיות</div><div class="ren">Animals Zone</div><div class="muted">קבוצות, יבשות ובתי גידול</div><div class="rstat">🐾 ${ZONES.animals.homeStat()}/${ZONES.animals.L.length} שיעורים</div></button>
     <button class="card rcard renglish" data-a="english" dir="ltr"><div class="ric">🔤</div><div class="rt">English Zone</div><div class="ren">קריאה וכתיבה באנגלית</div><div class="muted">Letters, sounds, words & sentences</div><div class="rstat">📖 ${ZONES.english.homeStat()}/${ZONES.english.L.length} lessons</div></button>
-     <a class="card rcard rgeo" href="https://binny91.github.io/geo-olam/?p=roni" style="text-decoration:none"><div class="ric">🌍</div><div class="rt">גיאוגרפיה</div><div class="ren">עולם – אפליקציה חדשה</div><div class="muted">מפות, יבשות וכל המדינות</div><div class="rstat">🗺️ פתיחה ←</div></a>
+     <button class="card rcard rgeo" data-a="geozone"><div class="ric">🌍</div><div class="rt">גיאוגרפיה</div><div class="ren">עולם המפות</div><div class="muted">מפות, יבשות וכל המדינות</div><div class="rstat">🗺️ ${geoStat()}/194 מדינות</div></button>
    </div>
    <div class="foot"><button class="btn" data-a="parent">👨‍👧 אזור הורים</button></div></div>`;
 }
@@ -3236,8 +3236,27 @@ ZONES.math = Z;
 })();
 // MATHZONE-END
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-function chessDeepLink(){ const h = (location.hash || '').toLowerCase(), q = (location.search || '').toLowerCase(); if (h.indexOf('#chess') === 0 || /(^|[?&])chess(=|&|$)/.test(q)){ V = {name: 'chess'}; } if (h.indexOf('#space') === 0 || /(^|[?&])space(=|&|$)/.test(q)){ V = {name: 'space'}; } const zd = zoneDeepLink(h, q); if (zd) V = zd; }
+function chessDeepLink(){ const h = (location.hash || '').toLowerCase(), q = (location.search || '').toLowerCase(); if (h.indexOf('#chess') === 0 || /(^|[?&])chess(=|&|$)/.test(q)){ V = {name: 'chess'}; } if (h.indexOf('#space') === 0 || /(^|[?&])space(=|&|$)/.test(q)){ V = {name: 'space'}; }
+  if (h.indexOf('#geo') === 0 || /(^|[?&])geo(=|&|$)/.test(q)){ V = {name: 'geo'}; } const zd = zoneDeepLink(h, q); if (zd) V = zd; }
 chessDeepLink();
+// ================= GEOGRAPHY ZONE (geo/geo-zone.js, Shadow DOM). Progress: S.geo (inside ronitGifted.v1); migrates once from geoOlam.v1 (roni) =================
+let GEOZ = null;
+function geoStat(){ const c = (S.geo && S.geo.ctry) || {}; return Object.values(c).filter(r => r && r.s >= 3).length; }
+function geoView(){ return '<div id="geo-host" style="display:block"></div>'; }
+function geoLoad(){ return window.GeoZone ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'geo/geo-zone.js?v=1797107066'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+function geoAfter(){
+  if (V.name !== 'geo' && GEOZ) GEOZ.stop();
+  if (V.name === 'geo'){ const host = document.getElementById('geo-host');
+    geoLoad().then(() => { if (!GEOZ) GEOZ = window.GeoZone({profile: 'roni', base: 'geo/', audio: 'audio/geo/', companion: '<span style="font-size:58px">🦉</span>', noGate: true,
+      get: () => (S.geo = S.geo || {}), save: () => save(), exit: () => { V = {name: 'home'}; try { history.replaceState(null, '', location.pathname); } catch(e){} render(); }});
+      window.GEOZ = GEOZ; return GEOZ.mount(host, V.sub); }); }
+  if (V.name === 'parent' && V.unlocked && !document.getElementById('geo-par')){ const app = document.getElementById('app'), d = document.createElement('div');
+    d.className = 'card'; d.id = 'geo-par'; d.style.margin = '14px 0'; d.innerHTML = '<b>🌍 גיאוגרפיה</b> · ' + geoStat() + '/194 מדינות מוכרות <button class="btn" data-a="geoparent">איפוס שיעורים / פתיחת הכל</button>';
+    const foot = app.querySelector('.foot'); if (foot) foot.parentNode.insertBefore(d, foot); else app.appendChild(d); }
+}
+document.addEventListener('click', e => { const el = e.target.closest('[data-a=geozone],[data-a=geoparent]'); if (!el) return; e.stopPropagation();
+  V = el.dataset.a === 'geoparent' ? {name: 'geo', sub: 'parent'} : {name: 'geo'}; render(); window.scrollTo(0, 0); }, true);
+
 window.addEventListener('hashchange', () => { chessDeepLink(); render(); });
 render();
 </script>
