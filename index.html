@@ -531,6 +531,19 @@ h2.mz-add{color:#166534}h2.mz-sub{color:#9a3412}h2.mz-mul{color:#1e40af}h2.mz-di
  .roothome .ric,.roothome .ric svg{width:40px;height:40px;font-size:32px;line-height:40px}
  .roothome .rt{font-size:15px;line-height:1.15}.roothome .ren{font-size:11px}.roothome .rstat{justify-self:start;font-size:11px;padding:1px 6px}
  .roothome .hero h1{font-size:26px;margin:0}.roothome .hero{padding-bottom:0;margin-bottom:0}}
+/* root home with 9 zones: iPad landscape 5 + 4 centred, compact so all fit above the fold (incl. 1024x768) */
+@media (min-width:901px){
+ .wrap.roothome{padding-top:10px}
+ .roothome .hero{padding-bottom:0;margin-bottom:0}.roothome .hero h1{margin:0}
+ .roothome .ageclock{margin-top:8px;margin-bottom:0;padding:8px 16px 10px}
+ .roothome .rgrid{grid-template-columns:repeat(10,1fr);gap:10px;margin:10px 0 0}
+ .roothome .rcard{grid-column:span 2;grid-template-columns:1fr;grid-template-areas:"ic" "t" "en" "mu" "st";justify-items:center;text-align:center;row-gap:1px;padding:8px 6px}
+ .roothome .ric,.roothome .ric svg{width:50px;height:50px;font-size:40px;line-height:50px}
+ .roothome .rt{font-size:20px;line-height:1.15}.roothome .ren{font-size:13px}.roothome .rcard .muted{font-size:12px;line-height:1.25}
+ .roothome .rstat{justify-self:center;font-size:12px;padding:1px 8px}
+ .roothome .rcard:nth-child(6){grid-column:2 / span 2}
+ .roothome .foot{margin:10px 0 16px}
+}
 /* ANZONE-CSS-END */
 </style>
 </head>
