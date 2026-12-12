@@ -3243,7 +3243,7 @@ chessDeepLink();
 let GEOZ = null;
 function geoStat(){ const c = (S.geo && S.geo.ctry) || {}; return Object.values(c).filter(r => r && r.s >= 3).length; }
 function geoView(){ return '<div id="geo-host" style="display:block"></div>'; }
-function geoLoad(){ return window.GeoZone ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'geo/geo-zone.js?v=1797107066'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+function geoLoad(){ return window.GeoZone ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'geo/geo-zone.js?v=1797107396'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
 function geoAfter(){
   if (V.name !== 'geo' && GEOZ) GEOZ.stop();
   if (V.name === 'geo'){ const host = document.getElementById('geo-host');
