@@ -522,6 +522,7 @@ h2.mz-add{color:#166534}h2.mz-sub{color:#9a3412}h2.mz-mul{color:#1e40af}h2.mz-di
 .zone-animals .zhero{background:linear-gradient(135deg,#fefce8,#ecfccb)}
 .ranimals{background:linear-gradient(160deg,#fefce8,#ecfccb);border-color:#bef264}
 .zone-english .zhero{background:linear-gradient(135deg,#eff6ff,#fdf2f8)}
+.rgeo{background:linear-gradient(160deg,#e0f2fe,#f0fdf4);border-color:#7dd3fc;color:inherit}
 .renglish{background:linear-gradient(160deg,#eff6ff,#fdf2f8);border-color:#93c5fd}
 /* root home with 8 zones: 4 columns on wide screens */
 @media (min-width:1000px){.roothome .rgrid{grid-template-columns:repeat(4,1fr)}}
@@ -1558,6 +1559,7 @@ function rootHome(){
     <button class="card rcard rmath" data-a="math"><div class="ric">🧮</div><div class="rt">אזור חשבון</div><div class="ren">Math Zone</div><div class="muted">חיבור, חיסור, כפל וחילוק</div><div class="rstat">🧮 ${ZONES.math.homeStat()}/${ZONES.math.L.length} שלבים</div></button>
     <button class="card rcard ranimals" data-a="animals"><div class="ric">🦁</div><div class="rt">עולם החיות</div><div class="ren">Animals Zone</div><div class="muted">קבוצות, יבשות ובתי גידול</div><div class="rstat">🐾 ${ZONES.animals.homeStat()}/${ZONES.animals.L.length} שיעורים</div></button>
     <button class="card rcard renglish" data-a="english" dir="ltr"><div class="ric">🔤</div><div class="rt">English Zone</div><div class="ren">קריאה וכתיבה באנגלית</div><div class="muted">Letters, sounds, words & sentences</div><div class="rstat">📖 ${ZONES.english.homeStat()}/${ZONES.english.L.length} lessons</div></button>
+     <a class="card rcard rgeo" href="https://binny91.github.io/geo-olam/?p=roni" style="text-decoration:none"><div class="ric">🌍</div><div class="rt">גיאוגרפיה</div><div class="ren">עולם – אפליקציה חדשה</div><div class="muted">מפות, יבשות וכל המדינות</div><div class="rstat">🗺️ פתיחה ←</div></a>
    </div>
    <div class="foot"><button class="btn" data-a="parent">👨‍👧 אזור הורים</button></div></div>`;
 }
